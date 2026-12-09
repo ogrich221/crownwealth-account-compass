@@ -17,6 +17,12 @@ import type { SiteData } from "@/lib/site.functions";
 import { cn } from "@/lib/utils";
 
 const STAT_DEFAULTS: Record<string, { label?: string; value: string; note: string }> = {
+  Customers: {
+    value: "48,000+",
+    note: msg(
+      "Active personal, premium, and elite account holders managing everyday spending, savings goals, and cross-border transfers.",
+    ),
+  },
   "Customer satisfaction": {
     value: "98.4%",
     note: msg(

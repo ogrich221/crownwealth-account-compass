@@ -7,6 +7,7 @@ export const UI_STRINGS: string[] = [
   "Account Benefits",
   "Account limits",
   "Accounts",
+  "Active personal, premium, and elite account holders managing everyday spending, savings goals, and cross-border transfers.",
   "Add",
   "Amount",
   "Amount (USD)",
