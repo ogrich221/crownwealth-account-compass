@@ -2,12 +2,13 @@ import { useState } from "react";
 import { useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { toast } from "sonner";
+import { showError } from "@/lib/notify";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
-import { errorText, profileQuery } from "@/lib/bank";
+import { profileQuery } from "@/lib/bank";
 import { isValidPin } from "@/lib/money";
 
 export const Route = createFileRoute("/_authenticated/dashboard/settings")({
@@ -22,7 +23,6 @@ function SettingsPage() {
   const [form, setForm] = useState({ full_name: profile?.full_name ?? "", phone: profile?.phone ?? "", country: profile?.country ?? "", address: profile?.address ?? "" });
   const [pw, setPw] = useState({ current: "", next: "" });
   const [pin, setPin] = useState({ current: "", next: "" });
-  const onError = (e: unknown) => toast.error(errorText(e));
 
   const saveProfile = useMutation({
     mutationFn: async () => {
@@ -34,7 +34,7 @@ function SettingsPage() {
       if (error) throw error;
     },
     onSuccess: async () => { toast.success("Profile saved."); await queryClient.invalidateQueries({ queryKey: ["profile"] }); },
-    onError,
+    onError: showError,
   });
   const savePassword = useMutation({
     mutationFn: async () => {
@@ -43,7 +43,7 @@ function SettingsPage() {
       if (error) throw error;
     },
     onSuccess: () => { toast.success("Password changed."); setPw({ current: "", next: "" }); },
-    onError,
+    onError: showError,
   });
   const savePin = useMutation({
     mutationFn: async () => {
@@ -54,7 +54,7 @@ function SettingsPage() {
       if (!result.ok) throw new Error(result.error ?? "PIN was not changed.");
     },
     onSuccess: () => { toast.success("PIN changed."); setPin({ current: "", next: "" }); },
-    onError,
+    onError: showError,
   });
 
   const card = "rounded-3xl border border-border bg-card p-6 shadow-soft";

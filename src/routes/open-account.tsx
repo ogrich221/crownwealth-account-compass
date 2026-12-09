@@ -104,8 +104,14 @@ function SignupStep() {
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     const parsed = signupSchema.safeParse(form);
-    if (!parsed.success) return toast.error(firstIssue(parsed.error));
-    if (!agree) return toast.error("Please confirm you understand this is a demonstration.");
+    if (!parsed.success) {
+      toast.error(firstIssue(parsed.error));
+      return;
+    }
+    if (!agree) {
+      toast.error("Please confirm you understand this is a demonstration.");
+      return;
+    }
     setBusy(true);
     const { data, error } = await supabase.auth.signUp({
       email: parsed.data.email,
@@ -116,7 +122,10 @@ function SignupStep() {
       },
     });
     setBusy(false);
-    if (error) return toast.error(error.message);
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
     if (!data.session) setSentTo(parsed.data.email);
   }
 

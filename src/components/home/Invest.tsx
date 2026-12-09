@@ -181,7 +181,7 @@ export function Invest() {
                         labelFormatter={() => "Last 7 days"}
                         contentStyle={{ borderRadius: 12, border: "1px solid var(--border)", fontSize: 12 }}
                       />
-                      <Area type="monotone" dataKey="price" stroke="var(--primary)" strokeWidth={2} fill="url(#spark)" />
+                      <Area isAnimationActive={false} type="monotone" dataKey="price" stroke="var(--primary)" strokeWidth={2} fill="url(#spark)" />
                     </AreaChart>
                   </ResponsiveContainer>
                 ) : (

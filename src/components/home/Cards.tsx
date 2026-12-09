@@ -38,7 +38,7 @@ export function Cards({ cards }: { cards: SiteData["cards"] }) {
                   active ? "border-primary bg-accent shadow-elegant" : "border-border bg-card shadow-soft",
                 )}
               >
-                <BankCard style={c.style} tier={tierOf(c.name)} last4={["4821", "7710", "3095", "6402"][i % 4] ?? "4821"} />
+                <BankCard design={c.style} tier={tierOf(c.name)} last4={["4821", "7710", "3095", "6402"][i % 4] ?? "4821"} />
                 <span className="mt-3 block px-1 text-sm font-bold text-foreground">{c.name}</span>
                 <span className="block px-1 pb-1 text-xs text-muted-foreground">{c.tagline}</span>
               </button>

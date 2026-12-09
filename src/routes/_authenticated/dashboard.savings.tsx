@@ -2,14 +2,14 @@ import { useState } from "react";
 import { useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { Plus, Trash2 } from "lucide-react";
-import { toast } from "sonner";
+import { showError } from "@/lib/notify";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
 import { RouteError, RouteNotFound, RoutePending } from "@/components/site/RouteStates";
 import { supabase } from "@/integrations/supabase/client";
-import { currentUserId, errorText, goalsQuery } from "@/lib/bank";
+import { currentUserId, goalsQuery } from "@/lib/bank";
 import { formatMoney, parseAmountToCents } from "@/lib/money";
 
 export const Route = createFileRoute("/_authenticated/dashboard/savings")({
@@ -27,7 +27,6 @@ function SavingsPage() {
   const [target, setTarget] = useState("");
   const [topUps, setTopUps] = useState<Record<string, string>>({});
   const done = () => queryClient.invalidateQueries({ queryKey: ["goals"] });
-  const onError = (e: unknown) => toast.error(errorText(e));
 
   const add = useMutation({
     mutationFn: async () => {
@@ -38,7 +37,7 @@ function SavingsPage() {
       if (error) throw error;
     },
     onSuccess: async () => { setName(""); setTarget(""); await done(); },
-    onError,
+    onError: showError,
   });
   const record = useMutation({
     mutationFn: async (goal: { id: string; saved_cents: number }) => {
@@ -49,7 +48,7 @@ function SavingsPage() {
       return goal.id;
     },
     onSuccess: async (id) => { setTopUps((t) => ({ ...t, [id]: "" })); await done(); },
-    onError,
+    onError: showError,
   });
   const remove = useMutation({
     mutationFn: async (id: string) => {
@@ -57,7 +56,7 @@ function SavingsPage() {
       if (error) throw error;
     },
     onSuccess: done,
-    onError,
+    onError: showError,
   });
 
   return (

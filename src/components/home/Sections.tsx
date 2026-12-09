@@ -99,7 +99,7 @@ export function Checking() {
           </div>
         </div>
         <div className="reveal relative mx-auto grid w-full max-w-md grid-cols-[minmax(0,1fr)_auto] items-end gap-4">
-          <BankCard style="classic" tier="Classic" className="mb-6" />
+          <BankCard design="classic" tier="Classic" className="mb-6" />
           <PhonePreview />
         </div>
       </div>

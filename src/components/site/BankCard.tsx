@@ -9,14 +9,14 @@ const STYLES: Record<string, string> = {
 };
 
 export function BankCard({
-  style,
+  design,
   tier,
   holder = "ALEX MORGAN",
   last4 = "4821",
   expiry = "09/29",
   className,
 }: {
-  style: string;
+  design: string;
   tier: string;
   holder?: string;
   last4?: string;
@@ -26,8 +26,8 @@ export function BankCard({
   return (
     <div
       className={cn(
-        "relative aspect-[1.586] w-full overflow-hidden rounded-2xl p-5 text-primary-foreground shadow-elegant",
-        STYLES[style] ?? "card-classic",
+        "relative aspect-[1.586] w-full overflow-hidden rounded-2xl p-4 text-primary-foreground shadow-elegant",
+        STYLES[design] ?? "card-classic",
         className,
       )}
     >
@@ -44,15 +44,15 @@ export function BankCard({
           <Wifi className="size-5 rotate-90 opacity-80" aria-hidden="true" />
         </div>
         <div>
-          <div className="mb-3 h-7 w-10 rounded-md bg-warning/90 shadow-inner" />
-          <p className="font-mono text-base tracking-[0.18em] sm:text-lg">
+          <div className="mb-2 h-6 w-9 rounded-md bg-warning/90 shadow-inner" />
+          <p className="whitespace-nowrap font-mono text-sm tracking-[0.1em]">
             •••• •••• •••• {last4}
           </p>
-          <div className="mt-2 flex items-end justify-between gap-3">
-            <p className="min-w-0 truncate text-[11px] font-medium uppercase tracking-widest">
+          <div className="mt-1.5 flex items-end justify-between gap-3">
+            <p className="min-w-0 truncate text-[10px] font-medium uppercase tracking-widest">
               {holder}
             </p>
-            <p className="shrink-0 text-[11px] tracking-widest opacity-90">{expiry}</p>
+            <p className="shrink-0 text-[10px] tracking-widest opacity-90">{expiry}</p>
           </div>
         </div>
       </div>

@@ -57,7 +57,7 @@ function CardsPage() {
             const open = requests.some((r) => r.design === c.name && r.status !== "rejected");
             return (
               <article key={c.id} className="flex flex-col rounded-2xl border border-border p-3">
-                <BankCard style={c.style} tier={tierOf(c.name)} holder={holder} last4={last4} />
+                <BankCard design={c.style} tier={tierOf(c.name)} holder={holder} last4={last4} />
                 <h2 className="mt-3 px-1 text-sm font-bold">{c.name}</h2>
                 <ul className="mt-2 flex-1 space-y-1.5 px-1">
                   {c.features.map((f) => (
