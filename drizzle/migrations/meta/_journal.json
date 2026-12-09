@@ -64,6 +64,13 @@
       "when": 1796837551883,
       "tag": "0008_restrict_site_stats_to_administrators",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796837817910,
+      "tag": "0009_tighten_table_access_and_independent_reviews",
+      "breakpoints": true
     }
   ]
 }

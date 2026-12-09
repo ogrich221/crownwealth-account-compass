@@ -27,3 +27,5 @@
 - [x] Restrict homepage statistics to administrators and resolve the previously ignored public-access issue
 - [x] Test every administrator page and action with a temporary administrator
 - [x] Verify ordinary signed-in users and visitors cannot use administrator actions
+- [x] Limit every table to its intended access (customers cannot change their own status, email or PIN flag; no direct balance edits)
+- [x] Savings goals only for approved customers; administrators cannot unfreeze their own account; administrator role only for verified emails
