@@ -50,6 +50,20 @@
       "when": 1796836757560,
       "tag": "0006_require_independent_admin_reviews_and_protect_roles",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796837215149,
+      "tag": "0007_restrict_site_stats_to_signed_in_users",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1796837551883,
+      "tag": "0008_restrict_site_stats_to_administrators",
+      "breakpoints": true
     }
   ]
 }

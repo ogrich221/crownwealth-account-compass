@@ -24,3 +24,6 @@
 - [x] Require independent review of an administrator's own card request
 - [x] Require independent review of an administrator's own transaction-limit change
 - [x] Test all five fixes and mark the findings resolved
+- [x] Restrict homepage statistics to administrators and resolve the previously ignored public-access issue
+- [x] Test every administrator page and action with a temporary administrator
+- [x] Verify ordinary signed-in users and visitors cannot use administrator actions

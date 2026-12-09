@@ -2,12 +2,13 @@ import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 
 /** Publishable-key client for public, read-only website content. Call inside a handler only. */
-export function publicClient() {
+export function publicClient(accessToken?: string) {
   const key = process.env["SUPABASE_PUBLISHABLE_KEY"] ?? "";
   const url = process.env["SUPABASE_URL"] ?? "";
   return createClient<Database>(url, key, {
     auth: { persistSession: false, autoRefreshToken: false },
     global: {
+      ...(accessToken ? { headers: { Authorization: `Bearer ${accessToken}` } } : {}),
       fetch: (input, init) => {
         const h = new Headers(init?.headers);
         if (key.startsWith("sb_") && h.get("Authorization") === `Bearer ${key}`) {
@@ -20,11 +21,13 @@ export function publicClient() {
   });
 }
 
-export async function loadSiteData() {
-  const db = publicClient();
+export async function loadSiteData(accessToken?: string) {
+  const db = publicClient(accessToken);
   const [content, stats, plans, cards, features, faqs, bills, articles] = await Promise.all([
     db.from("site_content").select("key, value"),
-    db.from("site_stats").select("id, label, value, note").order("sort"),
+    accessToken
+      ? db.from("site_stats").select("id, label, value, note").order("sort")
+      : Promise.resolve({ data: [], error: null }),
     db
       .from("pricing_plans")
       .select("id, name, monthly_fee_cents, transfer_fee, card_fee, benefits, limits, eligibility, highlighted")
