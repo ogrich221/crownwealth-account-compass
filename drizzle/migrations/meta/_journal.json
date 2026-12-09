@@ -43,6 +43,13 @@
       "when": 1796836544222,
       "tag": "0005_require_independent_transaction_approval",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796836757560,
+      "tag": "0006_require_independent_admin_reviews_and_protect_roles",
+      "breakpoints": true
     }
   ]
 }

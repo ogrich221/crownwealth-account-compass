@@ -33,7 +33,7 @@ export function Assistant() {
   const listRef = useRef<HTMLDivElement>(null);
 
   const mutation = useMutation({
-    mutationFn: (history: Message[]) => ask({ data: { messages: history.slice(-12) } }),
+    mutationFn: (question: string) => ask({ data: { message: question } }),
     onSuccess: (res) => {
       const content = res.reply ?? (res.error ? t(res.error) : t("Something went wrong. Please try again."));
       setMessages((m) => [...m, { role: "assistant", content }]);
@@ -56,7 +56,7 @@ export function Assistant() {
     const next: Message[] = [...messages, { role: "user", content }];
     setMessages(next);
     setDraft("");
-    mutation.mutate(next.slice(1));
+    mutation.mutate(content);
   }
 
   return (
