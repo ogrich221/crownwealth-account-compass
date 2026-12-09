@@ -1,0 +1,73 @@
+import { createFileRoute, Link, Outlet, redirect } from "@tanstack/react-router";
+import { ArrowLeft, LogOut } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Logo } from "@/components/site/Logo";
+import { RouteError, RouteNotFound, RoutePending } from "@/components/site/RouteStates";
+import { useSignOut } from "@/hooks/use-session";
+import { supabase } from "@/integrations/supabase/client";
+
+// The page gate only hides the screens: every table and action behind them re-checks the
+// administrator role in the database.
+export const Route = createFileRoute("/_authenticated/admin")({
+  beforeLoad: async ({ context }) => {
+    const { data, error } = await supabase.rpc("has_role", { _user_id: context.user.id, _role: "admin" });
+    if (error || data !== true) throw redirect({ to: "/dashboard" });
+  },
+  head: () => ({ meta: [{ title: "Administration — Crownwealth Bank" }, { name: "robots", content: "noindex" }] }),
+  component: AdminLayout,
+  pendingComponent: RoutePending,
+  errorComponent: RouteError,
+  notFoundComponent: RouteNotFound,
+});
+
+const NAV = [
+  { to: "/admin", label: "Dashboard" },
+  { to: "/admin/customers", label: "Customers" },
+  { to: "/admin/accounts", label: "Accounts" },
+  { to: "/admin/transactions", label: "Transactions" },
+  { to: "/admin/requests", label: "Support & cards" },
+  { to: "/admin/content", label: "Website" },
+  { to: "/admin/system", label: "Roles & audit" },
+];
+
+function AdminLayout() {
+  const signOut = useSignOut();
+  return (
+    <div className="min-h-screen bg-secondary/60">
+      <header className="bg-navy text-navy-foreground">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4">
+          <div className="flex min-w-0 items-center gap-3">
+            <Logo inverted />
+            <span className="hidden rounded-full bg-navy-soft px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest sm:inline">Administration</span>
+          </div>
+          <div className="flex items-center gap-1">
+            <Button asChild variant="ghost" size="sm" className="rounded-full text-navy-foreground hover:bg-navy-soft hover:text-navy-foreground">
+              <Link to="/dashboard"><ArrowLeft /> <span className="hidden sm:inline">Customer view</span></Link>
+            </Button>
+            <Button variant="ghost" size="sm" className="rounded-full text-navy-foreground hover:bg-navy-soft hover:text-navy-foreground" onClick={signOut}>
+              <LogOut /> <span className="hidden sm:inline">Sign out</span>
+            </Button>
+          </div>
+        </div>
+        <nav aria-label="Administration" className="mx-auto max-w-7xl overflow-x-auto px-4">
+          <ul className="flex gap-1 pb-2">
+            {NAV.map((n) => (
+              <li key={n.to}>
+                <Link
+                  to={n.to}
+                  activeOptions={{ exact: true }}
+                  className="block whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-medium text-navy-foreground/70 hover:text-navy-foreground data-[status=active]:bg-navy-foreground data-[status=active]:text-navy"
+                >
+                  {n.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </header>
+      <main className="mx-auto max-w-7xl space-y-5 px-4 py-6">
+        <Outlet />
+      </main>
+    </div>
+  );
+}

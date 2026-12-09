@@ -619,7 +619,7 @@ export type Database = {
         Returns: undefined
       }
       admin_save_content: {
-        Args: { _data: Json; _id: string; _table: string }
+        Args: { _data: Json; _id?: string; _table: string }
         Returns: undefined
       }
       admin_set_customer_status: {
