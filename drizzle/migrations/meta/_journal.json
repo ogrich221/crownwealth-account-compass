@@ -36,6 +36,13 @@
       "when": 1796833141709,
       "tag": "0004_create_translations",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796836544222,
+      "tag": "0005_require_independent_transaction_approval",
+      "breakpoints": true
     }
   ]
 }
