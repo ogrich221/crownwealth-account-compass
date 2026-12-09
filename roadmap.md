@@ -29,3 +29,4 @@
 - [x] Verify ordinary signed-in users and visitors cannot use administrator actions
 - [x] Limit every table to its intended access (customers cannot change their own status, email or PIN flag; no direct balance edits)
 - [x] Savings goals only for approved customers; administrators cannot unfreeze their own account; administrator role only for verified emails
+- [ ] Name the single administrator — waits on the owner's email, and on that person signing up and verifying it

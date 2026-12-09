@@ -1,12 +1,6 @@
-import { useState } from "react";
-import { useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
-import { toast } from "sonner";
-import { showError } from "@/lib/notify";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { RouteError, RouteNotFound, RoutePending } from "@/components/site/RouteStates";
-import { supabase } from "@/integrations/supabase/client";
 import { adminAuditQuery, adminCustomersQuery, adminRolesQuery, dateTime } from "@/lib/admin";
 
 
@@ -28,38 +22,13 @@ function SystemPage() {
   const { data: audit } = useSuspenseQuery(adminAuditQuery);
   const { data: people } = useSuspenseQuery(adminCustomersQuery);
   const { user } = Route.useRouteContext();
-  const queryClient = useQueryClient();
-  const [email, setEmail] = useState("");
   const byId = new Map(people.map((p) => [p.id, p]));
-  const done = async () => { await queryClient.invalidateQueries({ queryKey: ["admin"] }); };
-
-  const grant = useMutation({
-    mutationFn: async () => {
-      const target = people.find((p) => p.email?.toLowerCase() === email.trim().toLowerCase());
-      if (!target) throw new Error("No one has signed up with that email yet.");
-      const { error } = await supabase.from("user_roles").insert({ user_id: target.id, role: "admin" });
-      if (error) throw error;
-    },
-    onSuccess: async () => { toast.success("Administrator added."); setEmail(""); await done(); },
-    onError: showError,
-  });
-  const revoke = useMutation({
-    mutationFn: async (id: string) => {
-      const { error } = await supabase.from("user_roles").delete().eq("id", id);
-      if (error) throw error;
-    },
-    onSuccess: async () => { toast.success("Administrator removed."); await done(); },
-    onError: showError,
-  });
 
   return (
     <>
       <section className="rounded-3xl border border-border bg-card p-6 shadow-soft">
         <h1 className="text-2xl font-extrabold">Administrator roles</h1>
-        <form className="mt-4 grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto]" onSubmit={(e) => { e.preventDefault(); grant.mutate(); }}>
-          <Input type="email" aria-label="Email of the person to make an administrator" placeholder="Email of an existing user" value={email} onChange={(e) => setEmail(e.target.value)} />
-          <Button type="submit" disabled={grant.isPending} className="rounded-full bg-brand">Make administrator</Button>
-        </form>
+        <p className="mt-2 text-sm text-muted-foreground">This site has a single administrator. Administrator rights cannot be added or removed from this panel.</p>
         <ul className="mt-4 divide-y divide-border">
           {roles.map((r) => {
             const p = byId.get(r.user_id);
@@ -69,11 +38,7 @@ function SystemPage() {
                   <p className="truncate text-sm font-bold">{p?.full_name ?? "Administrator"}</p>
                   <p className="truncate text-xs text-muted-foreground">{p?.email}</p>
                 </div>
-                {r.user_id === user.id ? (
-                  <span className="text-xs text-muted-foreground">You</span>
-                ) : (
-                  <Button size="sm" variant="outline" className="rounded-full" disabled={revoke.isPending} onClick={() => revoke.mutate(r.id)}>Remove</Button>
-                )}
+                {r.user_id === user.id ? <span className="text-xs text-muted-foreground">You</span> : null}
               </li>
             );
           })}
