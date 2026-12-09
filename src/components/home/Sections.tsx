@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useHydrated } from "@tanstack/react-router";
 import { QRCodeSVG } from "qrcode.react";
 import {
   ArrowRight, BadgeCheck, Check, CircleCheck, Gem, LineChart, Lock, Newspaper, PiggyBank, Rocket, ShieldCheck,
@@ -64,6 +64,8 @@ function resolveStat(stat: SiteData["stats"][number]) {
 
 export function Stats({ stats }: { stats: SiteData["stats"] }) {
   const t = useT();
+  const hydrated = useHydrated();
+  if (!hydrated || stats.length === 0) return null;
   return (
     <section aria-label={t("Crownwealth Bank in numbers")} className="border-y border-border bg-background">
       <div className="mx-auto grid max-w-6xl grid-cols-2 gap-4 px-4 py-10 lg:grid-cols-4">

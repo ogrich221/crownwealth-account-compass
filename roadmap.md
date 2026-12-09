@@ -16,3 +16,14 @@
 - [x] Remove the Lovable watermark from the published site
 - [x] Check every page fits phones and desktops
 - [ ] Translate the sign-in, account-opening, dashboard and legal pages (homepage, menu and footer are done) — waits on the owner asking for it
+
+## Security fixes (Dec 9)
+- [x] Require independent approval for an administrator's own account application
+- [x] Prevent visitors from injecting instructions into assistant replies
+- [x] Stop customers from identifying which users are administrators
+- [x] Require independent review of an administrator's own card request
+- [x] Require independent review of an administrator's own transaction-limit change
+- [x] Test all five fixes and mark the findings resolved
+- [x] Restrict homepage statistics to administrators and resolve the previously ignored public-access issue
+- [x] Test every administrator page and action with a temporary administrator
+- [x] Verify ordinary signed-in users and visitors cannot use administrator actions

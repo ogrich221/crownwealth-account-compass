@@ -1,17 +1,10 @@
 import { createServerFn } from "@tanstack/react-start";
 import { GatewayError, streamResponse } from "@lovable.dev/ai-gateway";
-import { z } from "zod";
+import { assistantInput } from "./assistant-input";
 import { loadSiteData } from "./site.server";
 
-const input = z.object({
-  messages: z
-    .array(z.object({ role: z.enum(["user", "assistant"]), content: z.string().min(1).max(1200) }))
-    .min(1)
-    .max(16),
-});
-
 export const askAssistant = createServerFn({ method: "POST" })
-  .inputValidator((d) => input.parse(d))
+  .inputValidator((d) => assistantInput.parse(d))
   .handler(async ({ data }) => {
     const site = await loadSiteData();
     const facts = [
@@ -40,7 +33,7 @@ ${facts}`;
       const stream = await streamResponse({
         model: "openai/gpt-6-astra",
         instructions,
-        input: data.messages.map((m) => ({ role: m.role, content: m.content })),
+        input: [{ role: "user", content: data.message }],
       });
       let reply = "";
       for await (const event of stream) {

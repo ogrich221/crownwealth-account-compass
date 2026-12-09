@@ -1,10 +1,15 @@
 import { queryOptions } from "@tanstack/react-query";
 import { createServerFn } from "@tanstack/react-start";
+import { getRequest } from "@tanstack/react-start/server";
 import { notFound } from "@tanstack/react-router";
 import { z } from "zod";
 import { loadSiteData, publicClient } from "./site.server";
 
-export const getSiteData = createServerFn({ method: "GET" }).handler(async () => loadSiteData());
+export const getSiteData = createServerFn({ method: "GET" }).handler(async () => {
+  const authorization = getRequest().headers.get("authorization");
+  const token = authorization?.startsWith("Bearer ") ? authorization.slice(7) : undefined;
+  return loadSiteData(token?.split(".").length === 3 ? token : undefined);
+});
 
 export const getArticle = createServerFn({ method: "GET" })
   .inputValidator((d) => z.object({ id: z.uuid() }).parse(d))
@@ -22,6 +27,7 @@ export const siteQuery = queryOptions({
   queryKey: ["site"],
   queryFn: () => getSiteData(),
   staleTime: 60_000,
+  refetchOnMount: "always",
 });
 
 export const articleQuery = (id: string) =>
