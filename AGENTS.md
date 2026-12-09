@@ -45,3 +45,13 @@ Common findings:
   handler.
 - Component defined inside a component: move it to module level.
 - File over 600 lines: move a component, hook or helper into its own file.
+
+## Architecture
+
+- Money never changes from the browser: balances move only inside the database functions `request_transaction` and `admin_review_transaction`; no table grant allows updating `balance_cents`. Why: one audited path for every balance change.
+- Transaction PINs live only as bcrypt hashes in `user_pins` (no client access) and are checked inside database functions. Why: PINs must never be readable.
+- Admin rights come only from `user_roles` via `has_role()`; the `/admin` route gate is cosmetic and every table/function re-checks. Admin changes are logged by the `log_admin_change` trigger, so new admin-editable tables must attach it. Why: audit trail cannot be bypassed.
+- Public website content (pricing, FAQs, articles, features, bill categories, card designs, stats, homepage text) is stored in tables, read on the server through `src/lib/site.server.ts`, and edited through the generic `admin_*_content` functions and `ContentEditor`. Why: admins manage content without code changes.
+- Market prices come only from real sources in `src/lib/markets.functions.ts`; a failed or missing source renders as "not connected", never a made-up number. Why: owner's rule against simulated prices.
+- `DemoNotice` must stay on every screen that shows balances until the owner confirms a banking licence. Why: the bank is not yet licensed.
+- AI assistant calls go through `src/lib/assistant.functions.ts` (Lovable AI Gateway) and never receive customer data or act on accounts.
