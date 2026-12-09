@@ -29,6 +29,13 @@
       "when": 1796832630919,
       "tag": "0003_harden_admin_list_content",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796833141709,
+      "tag": "0004_create_translations",
+      "breakpoints": true
     }
   ]
 }

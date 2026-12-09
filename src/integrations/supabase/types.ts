@@ -547,6 +547,31 @@ export type Database = {
           },
         ]
       }
+      translations: {
+        Row: {
+          created_at: string
+          lang: string
+          source: string
+          source_hash: string
+          text: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          lang: string
+          source: string
+          source_hash?: never
+          text: string
+        }
+        Update: {
+          created_at?: string
+          lang?: string
+          source?: string
+          source_hash?: never
+          text?: string
+        }
+        Relationships: []
+      }
       user_pins: {
         Row: {
           failed_attempts: number

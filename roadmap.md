@@ -8,3 +8,11 @@
 - [ ] App store links: wait on published apps
 - [ ] Verified statistics, legal documents, social profile links, contact details: wait on the owner
 - [ ] Voice calls with the assistant, two-step sign-in, installable app (PWA): not built yet
+
+## Homepage update (Dec 9)
+- [x] Remove the markets section from the homepage (kept in the customer dashboard)
+- [x] 15-language selector, top left of the homepage
+- [x] Light/dark switch after the top menu links
+- [x] Remove the Lovable watermark from the published site
+- [x] Check every page fits phones and desktops
+- [ ] Translate the sign-in, account-opening, dashboard and legal pages (homepage, menu and footer are done) — waits on the owner asking for it

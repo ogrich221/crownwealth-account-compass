@@ -13,7 +13,10 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Toaster } from "@/components/ui/sonner";
+import { PrefsProvider } from "@/hooks/use-prefs";
 import { supabase } from "@/integrations/supabase/client";
+import { languageFor, parsePrefs, type Dictionary, type Prefs } from "@/lib/i18n";
+import { dictionaryQuery, prefsQuery } from "@/lib/i18n.functions";
 
 function NotFoundComponent() {
   return (
@@ -105,6 +108,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
     ],
   }),
+  // Language and light/dark choice are read once here so the first paint already matches them.
+  loader: async ({ context }): Promise<{ prefs: Prefs; dict: Dictionary }> => {
+    const prefs = await context.queryClient.ensureQueryData(prefsQuery);
+    const dict = await context.queryClient.ensureQueryData(dictionaryQuery(prefs.lang));
+    return { prefs, dict };
+  },
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
@@ -112,8 +121,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  const prefs = parsePrefs(Route.useLoaderData()?.prefs);
   return (
-    <html lang="en">
+    <html
+      lang={prefs.lang}
+      dir={languageFor(prefs.lang).rtl ? "rtl" : "ltr"}
+      className={prefs.theme === "dark" ? "dark" : undefined}
+    >
       <head>
         <HeadContent />
       </head>
@@ -128,6 +142,7 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const router = useRouter();
+  const initial = Route.useLoaderData();
 
   useEffect(() => {
     const { data } = supabase.auth.onAuthStateChange((event) => {
@@ -141,7 +156,9 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <PrefsProvider initial={initial}>
+        <Outlet />
+      </PrefsProvider>
       <Toaster richColors position="top-center" />
     </QueryClientProvider>
   );

@@ -18,12 +18,12 @@ export function LogoMark({ className }: { className?: string }) {
 
 export function Logo({ className, inverted = false }: { className?: string; inverted?: boolean }) {
   return (
-    <span className={cn("inline-flex items-center gap-2.5", className)}>
+    <span className={cn("inline-flex items-center gap-2 sm:gap-2.5", className)}>
       <LogoMark />
       <span className="flex flex-col leading-none">
         <span
           className={cn(
-            "font-display text-[15px] font-extrabold tracking-[0.14em]",
+            "font-display text-[13px] font-extrabold tracking-[0.1em] sm:text-[15px] sm:tracking-[0.14em]",
             inverted ? "text-navy-foreground" : "text-foreground",
           )}
         >

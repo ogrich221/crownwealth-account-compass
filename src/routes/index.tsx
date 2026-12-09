@@ -5,11 +5,11 @@ import { Assistant } from "@/components/home/Assistant";
 import { Bills } from "@/components/home/Bills";
 import { Cards } from "@/components/home/Cards";
 import { Hero } from "@/components/home/Hero";
-import { Invest } from "@/components/home/Invest";
 import { AppInstall, Checking, CtaBand, Faq, Features, News, Pricing, Stats, Steps } from "@/components/home/Sections";
 import { RouteError, RouteNotFound } from "@/components/site/RouteStates";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
+import { useT } from "@/hooks/use-prefs";
 import { siteQuery } from "@/lib/site.functions";
 
 const DESCRIPTION =
@@ -34,13 +34,14 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   const { data: site } = useSuspenseQuery(siteQuery);
+  const t = useT();
   const banner = site.text["promo_banner"];
   return (
     <div className="min-h-screen bg-background">
       {banner ? (
         <p className="flex items-center justify-center gap-2 bg-navy px-4 py-2 text-center text-xs font-medium text-navy-foreground">
           <Megaphone className="size-3.5 shrink-0" aria-hidden="true" />
-          {banner}
+          {t(banner)}
         </p>
       ) : null}
       <SiteHeader />
@@ -51,7 +52,6 @@ function Index() {
         <Features features={site.features} />
         <Steps />
         <Cards cards={site.cards} />
-        <Invest />
         <Bills bills={site.bills} />
         <Assistant />
         <Pricing plans={site.plans} />

@@ -1,53 +1,55 @@
 import { Link } from "@tanstack/react-router";
 import { Facebook, Instagram, Linkedin, Twitter, Youtube } from "lucide-react";
+import { useT } from "@/hooks/use-prefs";
+import { msg } from "@/lib/i18n";
 import { Logo } from "./Logo";
 
-const COLUMNS: { title: string; links: { label: string; hash: string }[] }[] = [
+const COLUMNS: { title: string; links: { label: string; hash?: string }[] }[] = [
   {
-    title: "Personal Banking",
+    title: msg("Personal Banking"),
     links: [
-      { label: "Checking Accounts", hash: "checking" },
-      { label: "Savings Accounts", hash: "features" },
-      { label: "Debit Cards", hash: "cards" },
-      { label: "Payments", hash: "bills" },
-      { label: "Account Benefits", hash: "pricing" },
+      { label: msg("Checking Accounts"), hash: "checking" },
+      { label: msg("Savings Accounts"), hash: "features" },
+      { label: msg("Debit Cards"), hash: "cards" },
+      { label: msg("Payments"), hash: "bills" },
+      { label: msg("Account Benefits"), hash: "pricing" },
     ],
   },
   {
-    title: "Investing",
+    title: msg("Investing"),
     links: [
-      { label: "Cryptocurrency", hash: "invest" },
-      { label: "Stocks", hash: "invest" },
-      { label: "Gold", hash: "invest" },
-      { label: "Forex", hash: "invest" },
-      { label: "Market Information", hash: "invest" },
+      { label: msg("Cryptocurrency") },
+      { label: msg("Stocks") },
+      { label: msg("Gold") },
+      { label: msg("Forex") },
+      { label: msg("Market Information") },
     ],
   },
   {
-    title: "Payments",
+    title: msg("Payments"),
     links: [
-      { label: "Money Transfers", hash: "features" },
-      { label: "International Payments", hash: "features" },
-      { label: "Bill Payments", hash: "bills" },
-      { label: "Transaction History", hash: "checking" },
+      { label: msg("Money Transfers"), hash: "features" },
+      { label: msg("International Payments"), hash: "features" },
+      { label: msg("Bill Payments"), hash: "bills" },
+      { label: msg("Transaction History"), hash: "checking" },
     ],
   },
   {
-    title: "Business",
+    title: msg("Business"),
     links: [
-      { label: "Business Banking", hash: "pricing" },
-      { label: "Business Accounts", hash: "pricing" },
-      { label: "Business Payments", hash: "bills" },
+      { label: msg("Business Banking"), hash: "pricing" },
+      { label: msg("Business Accounts"), hash: "pricing" },
+      { label: msg("Business Payments"), hash: "bills" },
     ],
   },
   {
-    title: "Company",
+    title: msg("Company"),
     links: [
-      { label: "About Crownwealth Bank", hash: "top" },
-      { label: "Careers", hash: "top" },
-      { label: "News", hash: "news" },
-      { label: "Contact", hash: "faq" },
-      { label: "Support", hash: "faq" },
+      { label: msg("About Crownwealth Bank"), hash: "top" },
+      { label: msg("Careers"), hash: "top" },
+      { label: msg("News"), hash: "news" },
+      { label: msg("Contact"), hash: "faq" },
+      { label: msg("Support"), hash: "faq" },
     ],
   },
 ];
@@ -61,13 +63,16 @@ const SOCIAL = [
 ];
 
 const LEGAL = [
-  { label: "Privacy Policy", hash: "privacy" },
-  { label: "Terms and Conditions", hash: "terms" },
-  { label: "Cookie Policy", hash: "cookies" },
-  { label: "Legal Disclosures", hash: "disclosures" },
+  { label: msg("Privacy Policy"), hash: "privacy" },
+  { label: msg("Terms and Conditions"), hash: "terms" },
+  { label: msg("Cookie Policy"), hash: "cookies" },
+  { label: msg("Legal Disclosures"), hash: "disclosures" },
 ];
 
+const FOOTER_LINK = "text-sm text-navy-foreground/65 transition-colors hover:text-navy-foreground";
+
 export function SiteFooter() {
+  const t = useT();
   return (
     <footer className="bg-navy text-navy-foreground">
       <div className="mx-auto max-w-6xl px-4 py-14">
@@ -75,13 +80,13 @@ export function SiteFooter() {
           <div>
             <Logo inverted />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-navy-foreground/70">
-              Premium international digital banking. Banking that moves as fast as you do.
+              {t("Premium international digital banking. Banking that moves as fast as you do.")}
             </p>
-            <ul className="mt-5 flex gap-2" aria-label="Social media (profiles coming soon)">
+            <ul className="mt-5 flex gap-2" aria-label={t("Social media (profiles coming soon)")}>
               {SOCIAL.map(({ label, Icon }) => (
                 <li
                   key={label}
-                  title={`${label} — profile coming soon`}
+                  title={t("{name} — profile coming soon", { name: label })}
                   className="grid size-9 place-items-center rounded-full bg-navy-soft text-navy-foreground/80"
                 >
                   <Icon className="size-4" aria-hidden="true" />
@@ -93,19 +98,21 @@ export function SiteFooter() {
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-5">
             {COLUMNS.map((col) => (
               <div key={col.title}>
-                <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-navy-foreground">
-                  {col.title}
+                <h3 className="hyphens-auto break-words text-xs font-bold uppercase tracking-[0.14em] text-navy-foreground">
+                  {t(col.title)}
                 </h3>
                 <ul className="mt-4 space-y-2.5">
                   {col.links.map((l) => (
                     <li key={l.label}>
-                      <Link
-                        to="/"
-                        hash={l.hash}
-                        className="text-sm text-navy-foreground/65 transition-colors hover:text-navy-foreground"
-                      >
-                        {l.label}
-                      </Link>
+                      {l.hash ? (
+                        <Link to="/" hash={l.hash} className={FOOTER_LINK}>
+                          {t(l.label)}
+                        </Link>
+                      ) : (
+                        <Link to="/dashboard/invest" className={FOOTER_LINK}>
+                          {t(l.label)}
+                        </Link>
+                      )}
                     </li>
                   ))}
                 </ul>
@@ -115,16 +122,15 @@ export function SiteFooter() {
         </div>
         <div className="mt-12 border-t border-navy-foreground/10 pt-6">
           <p className="text-xs leading-relaxed text-navy-foreground/60">
-            Crownwealth Bank is not yet a licensed bank. Accounts and balances on this website are
-            for demonstration and no real money is held or moved.
+            {t("Crownwealth Bank is not yet a licensed bank. Accounts and balances on this website are for demonstration and no real money is held or moved.")}
           </p>
           <div className="mt-4 flex flex-col gap-3 text-xs text-navy-foreground/60 sm:flex-row sm:items-center sm:justify-between">
-            <p>© 2026 Crownwealth Bank. All rights reserved.</p>
+            <p>{t("© 2026 Crownwealth Bank. All rights reserved.")}</p>
             <ul className="flex flex-wrap gap-x-5 gap-y-2">
               {LEGAL.map((l) => (
                 <li key={l.hash}>
                   <Link to="/legal" hash={l.hash} className="hover:text-navy-foreground">
-                    {l.label}
+                    {t(l.label)}
                   </Link>
                 </li>
               ))}
