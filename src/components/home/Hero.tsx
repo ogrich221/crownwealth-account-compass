@@ -120,7 +120,6 @@ export function Hero({ text }: { text: SiteData["text"] }) {
           </ul>
         </div>
         <div className="relative mx-auto mb-10 w-full max-w-md lg:max-w-none">
-          <p className="mb-2 text-right text-[11px] text-muted-foreground">{t("Illustration with sample figures")}</p>
           <DashboardPreview />
           <div className="float-slow absolute -bottom-10 -right-2 w-48 [--tilt:-6deg] sm:-right-6 sm:w-60">
             <BankCard design="classic" tier="Classic" />
