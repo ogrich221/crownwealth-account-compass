@@ -121,10 +121,7 @@ export function SiteFooter() {
           </div>
         </div>
         <div className="mt-12 border-t border-navy-foreground/10 pt-6">
-          <p className="text-xs leading-relaxed text-navy-foreground/60">
-            {t("Crownwealth Bank is not yet a licensed bank. Accounts and balances on this website are for demonstration and no real money is held or moved.")}
-          </p>
-          <div className="mt-4 flex flex-col gap-3 text-xs text-navy-foreground/60 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-3 text-xs text-navy-foreground/60 sm:flex-row sm:items-center sm:justify-between">
             <p>{t("© 2026 Crownwealth Bank. All rights reserved.")}</p>
             <ul className="flex flex-wrap gap-x-5 gap-y-2">
               {LEGAL.map((l) => (

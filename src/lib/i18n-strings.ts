@@ -47,7 +47,6 @@ export const UI_STRINGS: string[] = [
   "Create Your Profile",
   "Crownwealth Assistant",
   "Crownwealth Bank in numbers",
-  "Crownwealth Bank is not yet a licensed bank. Accounts and balances on this website are for demonstration and no real money is held or moved.",
   "Cryptocurrency",
   "Debit Cards",
   "Do I need a PIN to send money?",
