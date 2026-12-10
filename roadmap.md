@@ -3,7 +3,7 @@
 - [x] Sign-in, four-step account opening, password reset
 - [x] Customer dashboard
 - [x] Administrator panel
-- [ ] First administrator: waits on the owner signing up and naming their email
+- [ ] First administrator: Crownwealthcreditunion@hotmail.com — waits on the owner signing up and verifying this email
 - [ ] Real identity checks, payments, bill pay, card issuing, trading, gold/silver/stock prices: wait on licensed partners / data providers
 - [ ] App store links: wait on published apps
 - [ ] Verified statistics, legal documents, social profile links, contact details: wait on the owner
@@ -31,7 +31,7 @@
 - [x] Verify ordinary signed-in users and visitors cannot use administrator actions
 - [x] Limit every table to its intended access (customers cannot change their own status, email or PIN flag; no direct balance edits)
 - [x] Savings goals only for approved customers; administrators cannot unfreeze their own account; administrator role only for verified emails
-- [ ] Name the single administrator — waits on the owner's email, and on that person signing up and verifying it
+- [ ] Assign the single administrator to Crownwealthcreditunion@hotmail.com — waits on that person signing up and verifying the email
 
 ## Administrator dashboard (Dec 10)
 - [x] Administrator has no customer side: sent to the administrator dashboard, left out of user lists
