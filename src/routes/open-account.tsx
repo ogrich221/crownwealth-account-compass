@@ -10,7 +10,6 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Divider } from "@/components/site/AuthShell";
-import { DemoNotice } from "@/components/site/DemoNotice";
 import { Logo } from "@/components/site/Logo";
 import { RoutePending } from "@/components/site/RouteStates";
 import { SocialButtons } from "@/components/site/SocialButtons";
@@ -109,7 +108,7 @@ function SignupStep() {
       return;
     }
     if (!agree) {
-      toast.error("Please confirm you understand this is a demonstration.");
+      toast.error("Please confirm you have read the legal disclosures and pricing terms.");
       return;
     }
     setBusy(true);
@@ -157,7 +156,7 @@ function SignupStep() {
         <label className="flex items-start gap-2.5 text-sm leading-relaxed text-muted-foreground">
           <Checkbox checked={agree} onCheckedChange={(v) => setAgree(v === true)} className="mt-0.5" />
           <span>
-            I understand Crownwealth Bank is not yet licensed and this account is a demonstration. I have read the{" "}
+            I have read and agree to the{" "}
             <Link to="/legal" hash="disclosures" className="font-medium text-primary hover:underline">legal disclosures</Link>{" "}
             and the fees shown on the <Link to="/" hash="pricing" className="font-medium text-primary hover:underline">pricing section</Link>.
           </span>
@@ -337,7 +336,6 @@ function OpenAccountPage() {
         <div key={step} className="mt-6 animate-in fade-in slide-in-from-bottom-2 rounded-3xl border border-border bg-card p-6 shadow-soft duration-500 sm:p-8">
           {body}
         </div>
-        <DemoNotice className="mt-5" />
       </div>
     </div>
   );

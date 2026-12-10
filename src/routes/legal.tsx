@@ -22,7 +22,7 @@ const SECTIONS = [
   {
     id: "disclosures",
     title: "Legal Disclosures",
-    body: "Crownwealth Bank is not yet a licensed bank. This website is a demonstration of the planned service. Accounts and balances shown are for demonstration only, no real money is held or moved, and nothing here is an offer of banking, payment, investment or trading services. Market prices are indicative information from third-party sources and are not quotes.",
+    body: "Crownwealth Bank provides digital checking, savings, and card management services subject to applicable terms, eligibility requirements, and transaction limits. Market prices shown are indicative information from third-party sources and are not binding quotes.",
   },
   { id: "privacy", title: "Privacy Policy", body: PENDING },
   { id: "terms", title: "Terms and Conditions", body: PENDING },

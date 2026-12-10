@@ -4,7 +4,6 @@ import {
   CreditCard, Home, LifeBuoy, LineChart, ListOrdered, LogOut, PiggyBank, Settings, ShieldCheck, type LucideIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { DemoNotice } from "@/components/site/DemoNotice";
 import { Logo } from "@/components/site/Logo";
 import { RouteError, RouteNotFound, RoutePending } from "@/components/site/RouteStates";
 import { useSignOut } from "@/hooks/use-session";
@@ -79,7 +78,6 @@ function DashboardLayout() {
           </nav>
         </aside>
         <main className="min-w-0 space-y-5">
-          <DemoNotice />
           {blocked && status !== "suspended" && status !== "rejected" ? (
             <section className="rounded-3xl border border-border bg-card p-8 text-center shadow-soft">
               <h1 className="text-2xl font-extrabold">{blocked.title}</h1>
