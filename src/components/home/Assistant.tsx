@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { useMutation } from "@tanstack/react-query";
+import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { Bot, Eye, MessageCircle, Send, ShieldCheck, Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Eyebrow } from "@/components/site/Section";
 import { useT } from "@/hooks/use-prefs";
+import { useSessionUser } from "@/hooks/use-session";
 import { askAssistant } from "@/lib/assistant.functions";
 import { msg } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -22,11 +24,14 @@ const SUGGESTIONS = [
   msg("How do I request a card?"),
 ];
 
-const GREETING = msg("Hello! I'm the Crownwealth assistant. Ask me about accounts, fees, cards or how things work.");
+const GREETING = msg(
+  "Hello! I'm the Crownwealth assistant. Ask me about accounts, fees, cards or how things work.",
+);
 
 export function Assistant() {
   const ask = useServerFn(askAssistant);
   const t = useT();
+  const signedIn = useSessionUser() !== null;
   const [messages, setMessages] = useState<Message[]>([{ role: "assistant", content: GREETING }]);
   const [draft, setDraft] = useState("");
   const [speak, setSpeak] = useState(false);
@@ -35,7 +40,8 @@ export function Assistant() {
   const mutation = useMutation({
     mutationFn: (question: string) => ask({ data: { message: question } }),
     onSuccess: (res) => {
-      const content = res.reply ?? (res.error ? t(res.error) : t("Something went wrong. Please try again."));
+      const content =
+        res.reply ?? (res.error ? t(res.error) : t("Something went wrong. Please try again."));
       setMessages((m) => [...m, { role: "assistant", content }]);
       if (speak && res.reply && "speechSynthesis" in window) {
         window.speechSynthesis.cancel();
@@ -43,7 +49,10 @@ export function Assistant() {
       }
     },
     onError: () =>
-      setMessages((m) => [...m, { role: "assistant", content: t("I couldn't reach the assistant. Please try again.") }]),
+      setMessages((m) => [
+        ...m,
+        { role: "assistant", content: t("I couldn't reach the assistant. Please try again.") },
+      ]),
   });
 
   useEffect(() => {
@@ -63,10 +72,14 @@ export function Assistant() {
     <section id="assistant" className="bg-navy py-20 text-navy-foreground">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 lg:grid-cols-2">
         <div className="reveal">
-          <Eyebrow className="bg-navy-soft text-navy-foreground">{t("AI banking assistant")}</Eyebrow>
+          <Eyebrow className="bg-navy-soft text-navy-foreground">
+            {t("AI banking assistant")}
+          </Eyebrow>
           <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl">{t("Ask, or Just Call.")}</h2>
           <p className="mt-3 text-base leading-relaxed text-navy-foreground/75">
-            {t("Chat with the assistant for banking information, account guidance and answers to common questions — and have its replies read aloud if you prefer to listen.")}
+            {t(
+              "Chat with the assistant for banking information, account guidance and answers to common questions — and have its replies read aloud if you prefer to listen.",
+            )}
           </p>
           <ul className="mt-6 space-y-3 text-sm">
             {[
@@ -92,7 +105,9 @@ export function Assistant() {
             </span>
             <div className="min-w-0">
               <p className="truncate text-sm font-bold">{t("Crownwealth Assistant")}</p>
-              <p className="truncate text-xs text-muted-foreground">{t("General information only")}</p>
+              <p className="truncate text-xs text-muted-foreground">
+                {t("General information only")}
+              </p>
             </div>
             <Button
               variant="outline"
@@ -108,9 +123,16 @@ export function Assistant() {
               {speak ? <Volume2 /> : <VolumeX />}
             </Button>
           </div>
-          <div ref={listRef} className="h-80 space-y-3 overflow-y-auto bg-secondary/60 px-5 py-4" aria-live="polite">
+          <div
+            ref={listRef}
+            className="h-80 space-y-3 overflow-y-auto bg-secondary/60 px-5 py-4"
+            aria-live="polite"
+          >
             {messages.map((m, i) => (
-              <div key={i} className={cn("flex", m.role === "user" ? "justify-end" : "justify-start")}>
+              <div
+                key={i}
+                className={cn("flex", m.role === "user" ? "justify-end" : "justify-start")}
+              >
                 <p
                   className={cn(
                     "max-w-[85%] whitespace-pre-wrap rounded-2xl px-4 py-2.5 text-sm leading-relaxed shadow-soft",
@@ -129,37 +151,56 @@ export function Assistant() {
               </p>
             ) : null}
           </div>
-          <div className="flex flex-wrap gap-2 border-t border-border px-5 pt-3">
-            {SUGGESTIONS.map((s) => (
-              <button
-                key={s}
-                type="button"
-                onClick={() => send(t(s))}
-                className="rounded-full border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
+          {signedIn ? (
+            <>
+              <div className="flex flex-wrap gap-2 border-t border-border px-5 pt-3">
+                {SUGGESTIONS.map((s) => (
+                  <button
+                    key={s}
+                    type="button"
+                    onClick={() => send(t(s))}
+                    className="rounded-full border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
+                  >
+                    {t(s)}
+                  </button>
+                ))}
+              </div>
+              <form
+                className="grid grid-cols-[minmax(0,1fr)_auto] gap-2 p-5 pt-3"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  send(draft);
+                }}
               >
-                {t(s)}
-              </button>
-            ))}
-          </div>
-          <form
-            className="grid grid-cols-[minmax(0,1fr)_auto] gap-2 p-5 pt-3"
-            onSubmit={(e) => {
-              e.preventDefault();
-              send(draft);
-            }}
-          >
-            <Input
-              aria-label={t("Your question")}
-              placeholder={t("Type your question…")}
-              value={draft}
-              maxLength={1000}
-              onChange={(e) => setDraft(e.target.value)}
-              className="h-11 rounded-full px-4"
-            />
-            <Button type="submit" size="icon" aria-label={t("Send")} disabled={mutation.isPending} className="size-11 rounded-full bg-brand">
-              <Send />
-            </Button>
-          </form>
+                <Input
+                  aria-label={t("Your question")}
+                  placeholder={t("Type your question…")}
+                  value={draft}
+                  maxLength={1000}
+                  onChange={(e) => setDraft(e.target.value)}
+                  className="h-11 rounded-full px-4"
+                />
+                <Button
+                  type="submit"
+                  size="icon"
+                  aria-label={t("Send")}
+                  disabled={mutation.isPending}
+                  className="size-11 rounded-full bg-brand"
+                >
+                  <Send />
+                </Button>
+              </form>
+            </>
+          ) : (
+            <div className="grid gap-3 border-t border-border p-5 text-center">
+              <p className="text-sm text-muted-foreground">
+                {t("Sign in to chat with the assistant.")}
+              </p>
+              <Button asChild className="h-11 rounded-full bg-brand">
+                <Link to="/auth">{t("Sign in")}</Link>
+              </Button>
+            </div>
+          )}
         </div>
       </div>
     </section>

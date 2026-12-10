@@ -149,6 +149,7 @@ export const UI_STRINGS: string[] = [
   "Share your identity details so our team can review your application.",
   "Show password",
   "Sign in",
+  "Sign in to chat with the assistant.",
   "Sign out",
   "Signing up or verifying an email does not grant administrator access. The site allows only one administrator, assigned separately after the chosen email is verified.",
   "Site owner?",

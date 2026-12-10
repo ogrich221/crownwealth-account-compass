@@ -1,9 +1,12 @@
 import { createServerFn } from "@tanstack/react-start";
 import { GatewayError, streamResponse } from "@lovable.dev/ai-gateway";
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { assistantInput } from "./assistant-input";
 import { loadSiteData } from "./site.server";
 
+// Signed-in customers only: every call uses the paid AI service, so visitors cannot trigger it.
 export const askAssistant = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
   .inputValidator((d) => assistantInput.parse(d))
   .handler(async ({ data }) => {
     const site = await loadSiteData();

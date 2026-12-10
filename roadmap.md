@@ -45,3 +45,7 @@
 
 ## SEO (Dec 10)
 - [x] Add a sitemap listing the public pages and reference it from the crawler rules
+
+## Security fixes (Dec 10)
+- [x] Block balance adjustments on an administrator's own account (covered by tests)
+- [x] Assistant answers signed-in users only; visitors see a sign-in prompt (checked as a visitor and as a temporary test user)
