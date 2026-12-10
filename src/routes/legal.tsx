@@ -4,6 +4,7 @@ import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 
 export const Route = createFileRoute("/legal")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Legal information — Crownwealth Bank" },

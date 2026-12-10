@@ -5,6 +5,7 @@ import { adminAuditQuery, adminCustomersQuery, adminRolesQuery, dateTime } from 
 
 
 export const Route = createFileRoute("/_authenticated/admin/system")({
+  staticData: { sitemap: false },
   loader: ({ context }) =>
     Promise.all([
       context.queryClient.ensureQueryData(adminRolesQuery),

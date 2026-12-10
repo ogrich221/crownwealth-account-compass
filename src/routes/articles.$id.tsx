@@ -8,6 +8,7 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import { articleQuery } from "@/lib/site.functions";
 
 export const Route = createFileRoute("/articles/$id")({
+  staticData: { sitemap: true },
   loader: ({ context, params }) => context.queryClient.ensureQueryData(articleQuery(params.id)),
   head: ({ loaderData }) => ({
     meta: loaderData

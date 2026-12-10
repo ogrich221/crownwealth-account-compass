@@ -9,6 +9,7 @@ import { adminAuditQuery, adminCustomersQuery, adminTransactionsQuery, dateTime 
 import { formatMoney } from "@/lib/money";
 
 export const Route = createFileRoute("/_authenticated/admin/")({
+  staticData: { sitemap: false },
   loader: ({ context }) =>
     Promise.all([
       context.queryClient.ensureQueryData(adminCustomersQuery),

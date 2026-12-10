@@ -19,6 +19,7 @@ import { adminCreateUser, adminDeleteUser } from "@/lib/admin-actions.functions"
 import { errorText, shortDate } from "@/lib/bank";
 
 export const Route = createFileRoute("/_authenticated/admin/customers")({
+  staticData: { sitemap: false },
   validateSearch: z.object({ q: z.string().optional(), status: z.string().optional() }),
   loader: ({ context }) => context.queryClient.ensureQueryData(adminCustomersQuery),
   component: CustomersPage,

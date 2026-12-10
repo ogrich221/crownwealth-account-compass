@@ -12,6 +12,7 @@ import { useSignOut } from "@/hooks/use-session";
 import { isAdminQuery, profileQuery } from "@/lib/bank";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
+  staticData: { sitemap: false },
   // The administrator has no customer side: their home is the administrator dashboard.
   beforeLoad: async ({ context }) => {
     if (await context.queryClient.ensureQueryData(isAdminQuery)) throw redirect({ to: "/admin" });

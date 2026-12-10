@@ -20,6 +20,7 @@ import { errorText } from "@/lib/bank";
 import { formatMoney } from "@/lib/money";
 
 export const Route = createFileRoute("/_authenticated/admin/transactions")({
+  staticData: { sitemap: false },
   loader: ({ context }) => context.queryClient.ensureQueryData(adminTransactionsQuery),
   component: AdminTransactionsPage,
   pendingComponent: RoutePending,

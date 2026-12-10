@@ -12,6 +12,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { currentUserId, errorText, shortDate, supportQuery } from "@/lib/bank";
 
 export const Route = createFileRoute("/_authenticated/dashboard/support")({
+  staticData: { sitemap: false },
   loader: ({ context }) => context.queryClient.ensureQueryData(supportQuery),
   component: SupportPage,
   pendingComponent: RoutePending,

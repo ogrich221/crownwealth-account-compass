@@ -246,6 +246,40 @@ describe("admin actions", () => {
     ).rejects.toThrow("Balance is too low for this debit");
   });
 
+  it("refuses to adjust the balance of an administrator's own account", async () => {
+    const { db, state } = makeMockDb({
+      accounts: {
+        "acct-admin": { id: "acct-admin", user_id: "admin-1", account_number: "CW0000000009", balance_cents: 1_000, status: "active" },
+      },
+    });
+    await expect(
+      adjustAccountBalance(
+        "admin-1",
+        { accountId: "acct-admin", direction: "credit", amountCents: 500_000, narration: "Self credit" },
+        db,
+      ),
+    ).rejects.toThrow("Administrators cannot adjust the balance of an administrator's account");
+    expect(state.accounts["acct-admin"]?.balance_cents).toBe(1_000);
+    expect(state.insertedTransactions).toEqual([]);
+  });
+
+  it("refuses to adjust the balance of another administrator's account", async () => {
+    const { db, state } = makeMockDb({
+      adminIds: new Set(["admin-1", "admin-2"]),
+      accounts: {
+        "acct-admin": { id: "acct-admin", user_id: "admin-2", account_number: "CW0000000009", balance_cents: 1_000, status: "active" },
+      },
+    });
+    await expect(
+      adjustAccountBalance(
+        "admin-1",
+        { accountId: "acct-admin", direction: "credit", amountCents: 500_000, narration: "Colleague credit" },
+        db,
+      ),
+    ).rejects.toThrow("Administrators cannot adjust the balance of an administrator's account");
+    expect(state.accounts["acct-admin"]?.balance_cents).toBe(1_000);
+  });
+
   it("updates transaction narration and date/time", async () => {
     const { db, state } = makeMockDb();
     const updated = await updateTransactionDetails(

@@ -8,8 +8,7 @@ import {
 
 type AdminDb = typeof supabaseAdmin;
 
-/** Verifies the caller holds the admin role in user_roles before running privileged operations. */
-export async function assertAdmin(userId: string, db: AdminDb = supabaseAdmin): Promise<void> {
+async function holdsAdminRole(userId: string, db: AdminDb): Promise<boolean> {
   const { data, error } = await db
     .from("user_roles")
     .select("id")
@@ -17,7 +16,12 @@ export async function assertAdmin(userId: string, db: AdminDb = supabaseAdmin): 
     .eq("role", "admin")
     .maybeSingle();
   if (error) throw error;
-  if (!data) throw new Error("Administrators only");
+  return data !== null;
+}
+
+/** Verifies the caller holds the admin role in user_roles before running privileged operations. */
+export async function assertAdmin(userId: string, db: AdminDb = supabaseAdmin): Promise<void> {
+  if (!(await holdsAdminRole(userId, db))) throw new Error("Administrators only");
 }
 
 export async function createCustomerUser(
@@ -117,6 +121,11 @@ export async function adjustAccountBalance(
     .maybeSingle();
   if (accountError) throw accountError;
   if (!account) throw new Error("Account not found");
+
+  // Independence: an administrator can never move money on an account they, or any administrator, own.
+  if (account.user_id === adminId || (await holdsAdminRole(account.user_id, db))) {
+    throw new Error("Administrators cannot adjust the balance of an administrator's account");
+  }
 
   if (input.direction === "debit" && account.balance_cents < input.amountCents) {
     throw new Error("Balance is too low for this debit");

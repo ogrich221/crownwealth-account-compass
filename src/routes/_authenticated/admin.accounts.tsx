@@ -19,6 +19,7 @@ import { errorText } from "@/lib/bank";
 import { formatMoney, parseAmountToCents } from "@/lib/money";
 
 export const Route = createFileRoute("/_authenticated/admin/accounts")({
+  staticData: { sitemap: false },
   loader: ({ context }) =>
     Promise.all([context.queryClient.ensureQueryData(adminAccountsQuery), context.queryClient.ensureQueryData(adminPlansQuery)]),
   component: AccountsPage,

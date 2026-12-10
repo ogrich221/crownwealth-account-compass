@@ -16,6 +16,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as LegalRouteImport } from './routes/legal'
 import { Route as OpenAccountRouteImport } from './routes/open-account'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as ArticlesIdRouteImport } from './routes/articles.$id'
@@ -65,6 +66,11 @@ const OpenAccountRoute = OpenAccountRouteImport.update({
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
@@ -167,6 +173,7 @@ export interface FileRoutesByFullPath {
   '/legal': typeof LegalRoute
   '/open-account': typeof OpenAccountRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/dashboard': typeof AuthenticatedDashboardRouteWithChildren
   '/articles/$id': typeof ArticlesIdRoute
@@ -191,6 +198,7 @@ export interface FileRoutesByTo {
   '/legal': typeof LegalRoute
   '/open-account': typeof OpenAccountRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/articles/$id': typeof ArticlesIdRoute
   '/admin/accounts': typeof AuthenticatedAdminAccountsRoute
   '/admin/customers': typeof AuthenticatedAdminCustomersRoute
@@ -215,6 +223,7 @@ export interface FileRoutesById {
   '/legal': typeof LegalRoute
   '/open-account': typeof OpenAccountRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRouteWithChildren
   '/articles/$id': typeof ArticlesIdRoute
@@ -241,6 +250,7 @@ export interface FileRouteTypes {
     | '/legal'
     | '/open-account'
     | '/reset-password'
+    | '/sitemap.xml'
     | '/admin'
     | '/dashboard'
     | '/articles/$id'
@@ -265,6 +275,7 @@ export interface FileRouteTypes {
     | '/legal'
     | '/open-account'
     | '/reset-password'
+    | '/sitemap.xml'
     | '/articles/$id'
     | '/admin/accounts'
     | '/admin/customers'
@@ -288,6 +299,7 @@ export interface FileRouteTypes {
     | '/legal'
     | '/open-account'
     | '/reset-password'
+    | '/sitemap.xml'
     | '/_authenticated/admin'
     | '/_authenticated/dashboard'
     | '/articles/$id'
@@ -314,6 +326,7 @@ export interface RootRouteChildren {
   LegalRoute: typeof LegalRoute
   OpenAccountRoute: typeof OpenAccountRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ArticlesIdRoute: typeof ArticlesIdRoute
 }
 
@@ -366,6 +379,13 @@ declare module '@tanstack/react-router' {
       path: '/reset-password'
       fullPath: '/reset-password'
       preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/admin': {
@@ -552,6 +572,7 @@ const rootRouteChildren: RootRouteChildren = {
   LegalRoute: LegalRoute,
   OpenAccountRoute: OpenAccountRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   ArticlesIdRoute: ArticlesIdRoute,
 }
 export const routeTree = rootRouteImport

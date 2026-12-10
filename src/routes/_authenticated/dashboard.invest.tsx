@@ -3,6 +3,7 @@ import { LineChart } from "lucide-react";
 import { Invest } from "@/components/home/Invest";
 
 export const Route = createFileRoute("/_authenticated/dashboard/invest")({
+  staticData: { sitemap: false },
   component: InvestPage,
 });
 

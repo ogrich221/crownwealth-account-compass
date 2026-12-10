@@ -9,6 +9,7 @@ import { RouteError, RouteNotFound, RoutePending } from "@/components/site/Route
 import { transactionsQuery } from "@/lib/bank";
 
 export const Route = createFileRoute("/_authenticated/dashboard/transactions")({
+  staticData: { sitemap: false },
   loader: ({ context }) => context.queryClient.ensureQueryData(transactionsQuery),
   component: TransactionsPage,
   pendingComponent: RoutePending,
