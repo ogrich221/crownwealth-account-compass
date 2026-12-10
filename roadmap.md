@@ -34,7 +34,7 @@
 - [ ] Name the single administrator — waits on the owner's email, and on that person signing up and verifying it
 
 ## Administrator dashboard (Dec 10)
-- [ ] Administrator has no customer side: sent to the administrator dashboard, left out of user lists
-- [ ] Administrator dashboard with shortcuts and a user finder
-- [ ] Back and Forward keys on every page except the homepage
-- [ ] Bank logo on loading screens
+- [x] Administrator has no customer side: sent to the administrator dashboard, left out of user lists
+- [x] Administrator dashboard with shortcuts and a user finder
+- [x] Back and Forward keys on every page except the homepage
+- [x] Bank logo on loading screens

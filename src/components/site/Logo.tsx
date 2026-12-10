@@ -1,15 +1,18 @@
+import { useId } from "react";
 import { cn } from "@/lib/utils";
 
 export function LogoMark({ className }: { className?: string }) {
+  // A unique id per mark: a shared one stops painting when another copy on the page is hidden.
+  const gradient = useId();
   return (
     <svg viewBox="0 0 64 64" className={cn("size-9", className)} aria-hidden="true">
       <defs>
-        <linearGradient id="cw-mark" x1="0" y1="0" x2="1" y2="1">
+        <linearGradient id={gradient} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="var(--primary)" />
           <stop offset="1" stopColor="var(--primary-glow)" />
         </linearGradient>
       </defs>
-      <rect width="64" height="64" rx="15" fill="url(#cw-mark)" />
+      <rect width="64" height="64" rx="15" fill={`url(#${gradient})`} />
       <path d="M14 24l9 9 9-15 9 15 9-9-4 20H18z" fill="var(--primary-foreground)" />
       <rect x="18" y="47" width="28" height="4" rx="2" fill="var(--primary-foreground)" />
     </svg>

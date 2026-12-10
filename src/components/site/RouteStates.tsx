@@ -39,9 +39,7 @@ function BrandLoading({ className }: { className: string }) {
   return (
     <div className={cn("grid place-items-center px-4", className)} role="status" aria-label="Loading">
       <div className="flex flex-col items-center gap-5">
-        <div className="animate-pulse">
-          <Logo className="scale-125" />
-        </div>
+        <Logo />
         <div className="h-1 w-32 overflow-hidden rounded-full bg-border">
           <div className="loading-bar h-full w-1/3 rounded-full bg-primary" />
         </div>
