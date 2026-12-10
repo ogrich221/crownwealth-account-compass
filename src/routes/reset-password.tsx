@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { AuthShell } from "@/components/site/AuthShell";
+import { useT } from "@/hooks/use-prefs";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/reset-password")({
@@ -12,6 +13,10 @@ export const Route = createFileRoute("/reset-password")({
     meta: [
       { title: "Choose a new password — Crownwealth Bank" },
       { name: "description", content: "Set a new password for your Crownwealth Bank account." },
+      { property: "og:title", content: "Choose a new password — Crownwealth Bank" },
+      { property: "og:description", content: "Set a new password for your Crownwealth Bank account." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -19,6 +24,7 @@ export const Route = createFileRoute("/reset-password")({
 });
 
 function ResetPasswordPage() {
+  const t = useT();
   const navigate = useNavigate();
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
@@ -60,6 +66,9 @@ function ResetPasswordPage() {
           Save password
         </Button>
       </form>
+      <p className="mt-5 text-center text-sm">
+        <Link to="/auth" search={{ mode: "forgot" }} className="font-semibold text-primary hover:underline">{t("Request another reset link")}</Link>
+      </p>
     </AuthShell>
   );
 }

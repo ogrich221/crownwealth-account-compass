@@ -15,6 +15,7 @@ import { Logo } from "@/components/site/Logo";
 import { RoutePending } from "@/components/site/RouteStates";
 import { SocialButtons } from "@/components/site/SocialButtons";
 import { useSessionUser } from "@/hooks/use-session";
+import { useT } from "@/hooks/use-prefs";
 import { supabase } from "@/integrations/supabase/client";
 import { errorText, isAdminQuery, profileQuery } from "@/lib/bank";
 import { isValidPin } from "@/lib/money";
@@ -95,6 +96,7 @@ function Field({ id, label, ...props }: { id: string; label: string } & React.Co
 }
 
 function SignupStep() {
+  const t = useT();
   const [form, setForm] = useState({ full_name: "", email: "", phone: "", country: "", password: "" });
   const [agree, setAgree] = useState(false);
   const [sentTo, setSentTo] = useState<string | null>(null);
@@ -170,6 +172,9 @@ function SignupStep() {
       <SocialButtons returnPath="/open-account" />
       <p className="mt-5 text-center text-sm text-muted-foreground">
         Already started? <Link to="/auth" className="font-semibold text-primary hover:underline">Login</Link>
+      </p>
+      <p className="mt-3 text-center text-sm">
+        <Link to="/auth" search={{ mode: "forgot" }} className="font-semibold text-primary hover:underline">{t("Forgot password?")}</Link>
       </p>
     </>
   );

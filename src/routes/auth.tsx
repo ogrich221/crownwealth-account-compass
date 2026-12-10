@@ -11,6 +11,8 @@ import { useT } from "@/hooks/use-prefs";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/auth")({
+  validateSearch: (search: Record<string, unknown>): { mode?: string } =>
+    typeof search["mode"] === "string" ? { mode: search["mode"] } : {},
   head: () => ({
     meta: [
       { title: "Login — Crownwealth Bank" },
@@ -28,7 +30,7 @@ function AuthPage() {
   const t = useT();
   const navigate = useNavigate();
   const user = useSessionUser();
-  const [mode, setMode] = useState<"signin" | "forgot">("signin");
+  const mode = Route.useSearch().mode === "forgot" ? "forgot" : "signin";
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
@@ -73,8 +75,8 @@ function AuthPage() {
             </Button>
           </form>
         )}
-        <Button variant="link" className="mt-4 px-0" onClick={() => { setMode("signin"); setSent(false); }}>
-          Back to login
+        <Button asChild variant="link" className="mt-4 px-0">
+          <Link to="/auth" search={{}} onClick={() => setSent(false)}>Back to login</Link>
         </Button>
       </AuthShell>
     );
@@ -92,9 +94,9 @@ function AuthPage() {
         <div className="space-y-1.5">
           <div className="flex items-center justify-between">
             <Label htmlFor="password">Password</Label>
-            <button type="button" className="text-xs font-medium text-primary hover:underline" onClick={() => setMode("forgot")}>
-              Forgot password?
-            </button>
+            <Link to="/auth" search={{ mode: "forgot" }} className="text-xs font-medium text-primary hover:underline">
+              {t("Forgot password?")}
+            </Link>
           </div>
           <Input id="password" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
         </div>

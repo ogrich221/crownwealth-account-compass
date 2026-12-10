@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Shared show/hide eyes on password fields and forgotten-password links from registration; phone and desktop public flows checked with simulated recovery responses
 - [x] Homepage with all 15 sections
 - [x] Sign-in, four-step account opening, password reset
 - [x] Customer dashboard

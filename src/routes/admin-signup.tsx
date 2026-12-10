@@ -121,6 +121,9 @@ function AdminSignupPage() {
       <p className="mt-5 text-center text-sm text-muted-foreground">
         {t("Already registered?")} <Link to="/auth" className="font-semibold text-primary hover:underline">{t("Sign in")}</Link>
       </p>
+      <p className="mt-3 text-center text-sm">
+        <Link to="/auth" search={{ mode: "forgot" }} className="font-semibold text-primary hover:underline">{t("Forgot password?")}</Link>
+      </p>
     </AuthShell>
   );
 }

@@ -63,3 +63,4 @@ Common findings:
 - Loading states use `RoutePending` (inside a page frame) or `ScreenPending` (router default, blank screen), both showing the bank logo. Why: owner wants the logo on every loading screen.
 - Back/Forward keys are `HistoryNav`, placed on every page except the homepage; forward availability is tracked in `src/lib/history-nav.ts` from the root route. Why: owner wants simple back-and-forth navigation.
 - `/admin-signup` creates only a sign-in and explains email verification; never expose the selected owner's email or grant roles from that page. Why: registration is not administrator authorization.
+- Shared `Input` renders the show/hide eye for `type="password"`; recovery links use `/auth?mode=forgot`. Why: every password field and sign-up flow gets consistent controls.
