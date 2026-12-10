@@ -78,6 +78,13 @@
       "when": 1796838054531,
       "tag": "0010_single_administrator",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1796914852475,
+      "tag": "0011_harden_pricing_plan_limits_against_admin_self_elevation",
+      "breakpoints": true
     }
   ]
 }
