@@ -50,7 +50,7 @@ function SystemPage() {
         <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-muted-foreground">
           <li>Transaction PINs are stored scrambled and lock for 15 minutes after 5 wrong attempts.</li>
           <li>Transfers of $1,000 or more are held for an administrator's review.</li>
-          <li>Per-transaction limits are set per account type under Website → Pricing.</li>
+          <li>Per-transaction limits are set per account type.</li>
           <li>Password and sign-in method rules are managed in the project's user settings.</li>
         </ul>
       </section>

@@ -1,5 +1,4 @@
 import { queryOptions } from "@tanstack/react-query";
-import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 
 export const adminCustomersQuery = queryOptions({
@@ -83,18 +82,6 @@ export const adminPlansQuery = queryOptions({
     return data.map((p) => p.name);
   },
 });
-
-const rowsSchema = z.array(z.record(z.string(), z.unknown()));
-
-export const adminContentQuery = (table: string) =>
-  queryOptions({
-    queryKey: ["admin", "content", table],
-    queryFn: async () => {
-      const { data, error } = await supabase.rpc("admin_list_content", { _table: table });
-      if (error) throw error;
-      return rowsSchema.parse(data);
-    },
-  });
 
 export function dateTime(iso: string): string {
   return new Date(iso).toLocaleString("en-US", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });

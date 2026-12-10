@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ChevronRight, FileText, LifeBuoy, ListOrdered, Search, ShieldCheck, Users, Wallet, type LucideIcon } from "lucide-react";
+import { ChevronRight, LifeBuoy, ListOrdered, Search, ShieldCheck, Users, Wallet, type LucideIcon } from "lucide-react";
 import { StatusBadge } from "@/components/bank/StatusBadge";
 import { Input } from "@/components/ui/input";
 import { RouteError, RouteNotFound, RoutePending } from "@/components/site/RouteStates";
@@ -26,7 +26,6 @@ const SHORTCUTS: { to: string; label: string; hint: string; Icon: LucideIcon }[]
   { to: "/admin/accounts", label: "Accounts", hint: "Balances, types and freezes", Icon: Wallet },
   { to: "/admin/transactions", label: "Transactions", hint: "Review, approve and flag", Icon: ListOrdered },
   { to: "/admin/requests", label: "Support & cards", hint: "Answer requests", Icon: LifeBuoy },
-  { to: "/admin/content", label: "Website", hint: "Edit homepage content", Icon: FileText },
   { to: "/admin/system", label: "Roles & audit", hint: "Security and history", Icon: ShieldCheck },
 ];
 

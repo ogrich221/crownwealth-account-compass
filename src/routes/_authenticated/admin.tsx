@@ -1,6 +1,6 @@
 import { createFileRoute, Link, Outlet, redirect } from "@tanstack/react-router";
 import {
-  FileText, LayoutDashboard, LifeBuoy, ListOrdered, LogOut, ShieldCheck, Users, Wallet, type LucideIcon,
+  LayoutDashboard, LifeBuoy, ListOrdered, LogOut, ShieldCheck, Users, Wallet, type LucideIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { HistoryNav } from "@/components/site/HistoryNav";
@@ -29,7 +29,6 @@ const NAV: { to: string; label: string; Icon: LucideIcon }[] = [
   { to: "/admin/accounts", label: "Accounts", Icon: Wallet },
   { to: "/admin/transactions", label: "Transactions", Icon: ListOrdered },
   { to: "/admin/requests", label: "Support & cards", Icon: LifeBuoy },
-  { to: "/admin/content", label: "Website", Icon: FileText },
   { to: "/admin/system", label: "Roles & audit", Icon: ShieldCheck },
 ];
 
