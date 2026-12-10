@@ -4,7 +4,7 @@ import { useT } from "@/hooks/use-prefs";
 import { msg } from "@/lib/i18n";
 import { Logo } from "./Logo";
 
-const COLUMNS: { title: string; links: { label: string; hash?: string }[] }[] = [
+const COLUMNS: { title: string; links: { label: string; hash: string }[] }[] = [
   {
     title: msg("Personal Banking"),
     links: [
@@ -13,16 +13,6 @@ const COLUMNS: { title: string; links: { label: string; hash?: string }[] }[] = 
       { label: msg("Debit Cards"), hash: "cards" },
       { label: msg("Payments"), hash: "bills" },
       { label: msg("Account Benefits"), hash: "pricing" },
-    ],
-  },
-  {
-    title: msg("Investing"),
-    links: [
-      { label: msg("Cryptocurrency") },
-      { label: msg("Stocks") },
-      { label: msg("Gold") },
-      { label: msg("Forex") },
-      { label: msg("Market Information") },
     ],
   },
   {
@@ -95,7 +85,7 @@ export function SiteFooter() {
               ))}
             </ul>
           </div>
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-5">
+          <div className="grid grid-cols-2 gap-8 lg:grid-cols-4">
             {COLUMNS.map((col) => (
               <div key={col.title}>
                 <h3 className="hyphens-auto break-words text-xs font-bold uppercase tracking-[0.14em] text-navy-foreground">
@@ -104,15 +94,9 @@ export function SiteFooter() {
                 <ul className="mt-4 space-y-2.5">
                   {col.links.map((l) => (
                     <li key={l.label}>
-                      {l.hash ? (
-                        <Link to="/" hash={l.hash} className={FOOTER_LINK}>
-                          {t(l.label)}
-                        </Link>
-                      ) : (
-                        <Link to="/dashboard/invest" className={FOOTER_LINK}>
-                          {t(l.label)}
-                        </Link>
-                      )}
+                      <Link to="/" hash={l.hash} className={FOOTER_LINK}>
+                        {t(l.label)}
+                      </Link>
                     </li>
                   ))}
                 </ul>
@@ -124,6 +108,11 @@ export function SiteFooter() {
           <div className="flex flex-col gap-3 text-xs text-navy-foreground/60 sm:flex-row sm:items-center sm:justify-between">
             <p>{t("© 2026 Crownwealth Bank. All rights reserved.")}</p>
             <ul className="flex flex-wrap gap-x-5 gap-y-2">
+              <li>
+                <Link to="/admin" className="hover:text-navy-foreground">
+                  {t("Admin access")}
+                </Link>
+              </li>
               {LEGAL.map((l) => (
                 <li key={l.hash}>
                   <Link to="/legal" hash={l.hash} className="hover:text-navy-foreground">

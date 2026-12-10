@@ -44,6 +44,9 @@ export function SiteHeader() {
         <div className="flex shrink-0 items-center gap-2">
         <ThemeToggle />
         <div className="hidden items-center gap-2 lg:flex">
+          <Button asChild variant="ghost" className="rounded-full">
+            <Link to="/admin">{t("Admin access")}</Link>
+          </Button>
           {user ? (
             <>
               <Button variant="ghost" className="rounded-full" onClick={signOut}>
@@ -90,6 +93,13 @@ export function SiteHeader() {
                 {t(n.label)}
               </Link>
             ))}
+            <Link
+              to="/admin"
+              onClick={() => setOpen(false)}
+              className="rounded-lg px-2 py-3 text-base font-medium text-foreground hover:bg-accent"
+            >
+              {t("Admin access")}
+            </Link>
           </div>
           <div className="mt-3 grid grid-cols-2 gap-2">
             {user ? (

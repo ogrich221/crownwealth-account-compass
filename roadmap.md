@@ -10,6 +10,8 @@
 - [ ] Voice calls with the assistant, two-step sign-in, installable app (PWA): not built yet
 
 ## Homepage update (Dec 9)
+- [x] Remove remaining investment links from the homepage footer and add protected administrator access in desktop/mobile navigation
+- [x] Check homepage investment removal and administrator links on phones and desktops
 - [x] Remove the markets section from the homepage (kept in the customer dashboard)
 - [x] 15-language selector, top left of the homepage
 - [x] Light/dark switch after the top menu links
