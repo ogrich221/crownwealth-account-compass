@@ -26,7 +26,7 @@ function SystemPage() {
 
   return (
     <>
-      <section className="rounded-3xl border border-border bg-card p-6 shadow-soft">
+      <section className="admin-glass rounded-3xl p-6">
         <h1 className="text-2xl font-extrabold">Administrator roles</h1>
         <p className="mt-2 text-sm text-muted-foreground">This site has a single administrator. Administrator rights cannot be added or removed from this panel.</p>
         <ul className="mt-4 divide-y divide-border">
@@ -45,7 +45,7 @@ function SystemPage() {
         </ul>
       </section>
 
-      <section className="rounded-3xl border border-border bg-card p-6 shadow-soft">
+      <section className="admin-glass rounded-3xl p-6">
         <h2 className="text-xl font-extrabold">Security settings</h2>
         <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-muted-foreground">
           <li>Transaction PINs are stored scrambled and lock for 15 minutes after 5 wrong attempts.</li>
@@ -55,7 +55,7 @@ function SystemPage() {
         </ul>
       </section>
 
-      <section className="rounded-3xl border border-border bg-card p-6 shadow-soft">
+      <section className="admin-glass rounded-3xl p-6">
         <h2 className="text-xl font-extrabold">System audit log</h2>
         <p className="text-xs text-muted-foreground">Every change made by an administrator, newest first.</p>
         {audit.length === 0 ? (

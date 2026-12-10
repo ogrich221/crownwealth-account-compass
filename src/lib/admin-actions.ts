@@ -32,12 +32,15 @@ export type CreateUserInput = z.infer<typeof createUserSchema>;
 export type AdjustBalanceInput = z.infer<typeof adjustBalanceSchema>;
 export type UpdateTransactionInput = z.infer<typeof updateTransactionSchema>;
 
+function padTwo(n: number): string {
+  return String(n).padStart(2, "0");
+}
+
 /** Converts an ISO timestamp into a `datetime-local` input value (YYYY-MM-DDTHH:mm) in local time. */
 export function toDateTimeLocalValue(iso: string): string {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return "";
-  const pad = (n: number) => String(n).padStart(2, "0");
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+  return `${date.getFullYear()}-${padTwo(date.getMonth() + 1)}-${padTwo(date.getDate())}T${padTwo(date.getHours())}:${padTwo(date.getMinutes())}`;
 }
 
 /** Validates and normalizes a date/time input string into an ISO-8601 timestamp. */

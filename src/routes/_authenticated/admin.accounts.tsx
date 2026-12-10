@@ -147,7 +147,7 @@ function AccountsPage() {
   });
 
   return (
-    <section className="rounded-3xl border border-border bg-card p-6 shadow-soft">
+    <section className="admin-glass rounded-3xl p-6">
       <h1 className="text-2xl font-extrabold">Account management</h1>
       <p className="mt-1 text-sm text-muted-foreground">
         Change an account's type, freeze it, or post an admin credit or debit.
@@ -191,7 +191,7 @@ function AccountsPage() {
         </ul>
       )}
       <Dialog open={adjusting !== null} onOpenChange={(v) => !v && setAdjusting(null)}>
-        <DialogContent className="rounded-3xl sm:max-w-md">
+        <DialogContent className="admin-glass-dialog rounded-3xl sm:max-w-md">
           <DialogHeader>
             <DialogTitle>Credit or debit account</DialogTitle>
             <DialogDescription>

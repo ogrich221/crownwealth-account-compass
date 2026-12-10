@@ -65,7 +65,7 @@ function AdminHome() {
             key={t.label}
             to="/admin/customers"
             search={t.status ? { status: t.status } : {}}
-            className="min-w-0 rounded-3xl border border-border bg-card p-5 shadow-soft transition-colors hover:border-primary"
+            className="admin-glass-tile min-w-0 rounded-3xl p-5 hover:-translate-y-0.5 hover:border-primary/45"
           >
             <p className="break-words text-xs font-semibold uppercase tracking-widest text-muted-foreground">{t.label}</p>
             <p className="mt-2 font-display text-3xl font-extrabold">{t.value}</p>
@@ -78,9 +78,9 @@ function AdminHome() {
           <Link
             key={to}
             to={to}
-            className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-center gap-3 rounded-2xl border border-border bg-card p-4 shadow-soft transition-colors hover:border-primary"
+            className="admin-glass-tile grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-center gap-3 rounded-2xl p-4 hover:-translate-y-0.5 hover:border-primary/45"
           >
-            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-accent text-primary">
+            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/12 text-primary ring-1 ring-primary/15">
               <Icon className="size-5" aria-hidden="true" />
             </span>
             <span className="min-w-0">
@@ -91,7 +91,7 @@ function AdminHome() {
         ))}
       </nav>
 
-      <section className="rounded-3xl border border-border bg-card p-6 shadow-soft">
+      <section className="admin-glass rounded-3xl p-6">
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
           <h2 className="text-lg font-bold">Find a user</h2>
           <Link to="/admin/customers" className="text-sm font-semibold text-primary hover:underline">View all {customers.length}</Link>
@@ -109,7 +109,7 @@ function AdminHome() {
                 <Link
                   to="/admin/customers"
                   search={{ q: c.email ?? c.full_name ?? undefined }}
-                  className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-3 rounded-xl px-2 py-3 hover:bg-secondary"
+                  className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-3 rounded-xl px-2 py-3 transition-colors hover:bg-background/50"
                 >
                   <span className="min-w-0">
                     <span className="block truncate text-sm font-bold">{c.full_name ?? "No name yet"}</span>
@@ -128,7 +128,7 @@ function AdminHome() {
       </section>
 
       <div className="grid gap-5 lg:grid-cols-[1fr_1.4fr]">
-        <section className="rounded-3xl border border-border bg-card p-6 shadow-soft">
+        <section className="admin-glass rounded-3xl p-6">
           <h2 className="text-lg font-bold">Transaction overview</h2>
           <p className="text-xs text-muted-foreground">Most recent {txs.length} transactions</p>
           <dl className="mt-4 divide-y divide-border">
@@ -140,7 +140,7 @@ function AdminHome() {
             ))}
           </dl>
         </section>
-        <section className="rounded-3xl border border-border bg-card p-6 shadow-soft">
+        <section className="admin-glass rounded-3xl p-6">
           <h2 className="text-lg font-bold">Recent activities</h2>
           {audit.length === 0 ? (
             <p className="mt-3 text-sm text-muted-foreground">No administrator activity recorded yet.</p>

@@ -144,7 +144,11 @@ function makeMockDb(initial?: Partial<MockState>) {
     },
   };
 
-  return { db: db as never, state };
+  const typedDb: Parameters<typeof deleteCustomerUser>[2] = Object.assign(
+    Object.create(null),
+    db,
+  );
+  return { db: typedDb, state };
 }
 
 describe("admin actions", () => {
