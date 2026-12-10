@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Divider } from "@/components/site/AuthShell";
+import { HistoryNav } from "@/components/site/HistoryNav";
 import { Logo } from "@/components/site/Logo";
 import { RoutePending } from "@/components/site/RouteStates";
 import { SocialButtons } from "@/components/site/SocialButtons";
