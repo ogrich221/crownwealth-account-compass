@@ -8,25 +8,6 @@ import {
 
 type AdminDb = typeof supabaseAdmin;
 
-function generateAccountNumber(): string {
-  const digits = Math.floor(Math.random() * 10_000_000_000);
-  return `CW${String(digits).padStart(10, "0")}`;
-}
-
-async function allocateAccountNumber(db: AdminDb): Promise<string> {
-  for (let attempt = 0; attempt < 10; attempt += 1) {
-    const candidate = generateAccountNumber();
-    const { data, error } = await db
-      .from("accounts")
-      .select("id")
-      .eq("account_number", candidate)
-      .maybeSingle();
-    if (error) throw error;
-    if (!data) return candidate;
-  }
-  throw new Error("Could not allocate a unique account number");
-}
-
 /** Verifies the caller holds the admin role in user_roles before running privileged operations. */
 export async function assertAdmin(userId: string, db: AdminDb = supabaseAdmin): Promise<void> {
   const { data, error } = await db
@@ -66,21 +47,9 @@ export async function createCustomerUser(
     phone: input.phone || null,
     country: input.country || null,
     address: input.address || null,
-    status: input.status,
+    status: "pending",
   });
   if (profileError) throw profileError;
-
-  let accountNumber: string | null = null;
-  if (input.status === "active") {
-    accountNumber = await allocateAccountNumber(db);
-    const { error: accountError } = await db.from("accounts").insert({
-      user_id: userId,
-      account_number: accountNumber,
-      account_type: input.account_type,
-      status: "active",
-    });
-    if (accountError) throw accountError;
-  }
 
   await db.from("audit_logs").insert({
     actor_id: adminId,
@@ -89,13 +58,11 @@ export async function createCustomerUser(
     entity_id: userId,
     details: {
       email: input.email,
-      status: input.status,
-      account_number: accountNumber,
-      account_type: input.status === "active" ? input.account_type : null,
+      status: "pending",
     },
   });
 
-  return { id: userId, email: input.email, accountNumber };
+  return { id: userId, email: input.email, status: "pending" as const };
 }
 
 export async function deleteCustomerUser(

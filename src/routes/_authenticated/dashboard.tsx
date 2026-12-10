@@ -1,8 +1,9 @@
-import { useSuspenseQuery } from "@tanstack/react-query";
+import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, Outlet, redirect } from "@tanstack/react-router";
 import {
   CreditCard, Home, LifeBuoy, LineChart, ListOrdered, LogOut, PiggyBank, Settings, type LucideIcon,
 } from "lucide-react";
+import { ApprovalPendingCard } from "@/components/bank/ApprovalPendingCard";
 import { Button } from "@/components/ui/button";
 import { HistoryNav } from "@/components/site/HistoryNav";
 import { Logo } from "@/components/site/Logo";
@@ -41,10 +42,32 @@ const STATUS_COPY: Record<string, { title: string; text: string }> = {
 };
 
 function DashboardLayout() {
-  const { data: profile } = useSuspenseQuery(profileQuery);
+  const queryClient = useQueryClient();
+  const { data: profile, isFetching } = useSuspenseQuery(profileQuery);
   const signOut = useSignOut();
   const status = profile?.status ?? "incomplete";
+  const waitingApproval = status === "pending" || status === "incomplete";
   const blocked = STATUS_COPY[status];
+
+  if (waitingApproval) {
+    return (
+      <div className="min-h-screen bg-secondary/60 px-4 py-6">
+        <div className="mx-auto max-w-4xl">
+          <HistoryNav />
+          <ApprovalPendingCard
+            status={status}
+            fullName={profile?.full_name}
+            email={profile?.email}
+            checking={isFetching}
+            onCheckStatus={() => {
+              void queryClient.invalidateQueries({ queryKey: ["profile"] });
+            }}
+            onSignOut={signOut}
+          />
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-secondary/60 pb-20 lg:pb-0">
@@ -77,26 +100,12 @@ function DashboardLayout() {
         </aside>
         <main className="min-w-0 space-y-5">
           <HistoryNav />
-          {blocked && status !== "suspended" && status !== "rejected" ? (
-            <section className="rounded-3xl border border-border bg-card p-8 text-center shadow-soft">
-              <h1 className="text-2xl font-extrabold">{blocked.title}</h1>
-              <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">{blocked.text}</p>
-              {status === "incomplete" ? (
-                <Button asChild className="mt-5 h-11 rounded-full bg-brand px-7 shadow-elegant">
-                  <Link to="/open-account">Continue application</Link>
-                </Button>
-              ) : null}
-            </section>
-          ) : (
-            <>
-              {blocked ? (
-                <p role="alert" className="rounded-2xl border border-destructive/30 bg-destructive/10 p-4 text-sm text-destructive">
-                  <strong>{blocked.title}.</strong> {blocked.text}
-                </p>
-              ) : null}
-              <Outlet />
-            </>
-          )}
+          {blocked ? (
+            <p role="alert" className="rounded-2xl border border-destructive/30 bg-destructive/10 p-4 text-sm text-destructive">
+              <strong>{blocked.title}.</strong> {blocked.text}
+            </p>
+          ) : null}
+          <Outlet />
         </main>
       </div>
 

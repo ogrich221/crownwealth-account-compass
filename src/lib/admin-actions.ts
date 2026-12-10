@@ -7,8 +7,7 @@ export const createUserSchema = z.object({
   phone: z.string().trim().max(40).optional().default(""),
   country: z.string().trim().max(80).optional().default(""),
   address: z.string().trim().max(200).optional().default(""),
-  status: z.enum(["active", "pending"]).default("active"),
-  account_type: z.string().trim().min(1).max(80).default("Everyday Account"),
+  status: z.literal("pending").default("pending"),
 });
 
 export const deleteUserSchema = z.object({

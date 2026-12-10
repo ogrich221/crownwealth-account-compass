@@ -155,7 +155,7 @@ describe("admin actions", () => {
     ).rejects.toThrow("Administrators only");
   });
 
-  it("creates an active customer user with an account", async () => {
+  it("creates a new customer user in pending approval status without an active account", async () => {
     const { db, state } = makeMockDb();
     const res = await createCustomerUser(
       "admin-1",
@@ -166,16 +166,16 @@ describe("admin actions", () => {
         phone: "+1 555 0100",
         country: "United Kingdom",
         address: "10 Downing St",
-        status: "active",
-        account_type: "Premium Account",
+        status: "pending",
       },
       db,
     );
 
     expect(res.id).toBe("new-user-1");
-    expect(res.accountNumber).toMatch(/^CW\d{10}$/);
+    expect(res.status).toBe("pending");
     expect(state.upsertedProfiles).toHaveLength(1);
-    expect(state.insertedAccounts).toHaveLength(1);
+    expect(state.upsertedProfiles[0]).toMatchObject({ status: "pending" });
+    expect(state.insertedAccounts).toHaveLength(0);
     expect(state.auditLogs).toHaveLength(1);
   });
 

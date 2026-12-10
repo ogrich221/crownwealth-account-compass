@@ -13,15 +13,14 @@ import { StatusBadge } from "@/components/bank/StatusBadge";
 import { RouteError, RouteNotFound, RoutePending } from "@/components/site/RouteStates";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
-import { adminCustomersQuery, adminPlansQuery } from "@/lib/admin";
+import { adminCustomersQuery } from "@/lib/admin";
 import { createUserSchema } from "@/lib/admin-actions";
 import { adminCreateUser, adminDeleteUser } from "@/lib/admin-actions.functions";
 import { errorText, shortDate } from "@/lib/bank";
 
 export const Route = createFileRoute("/_authenticated/admin/customers")({
   validateSearch: z.object({ q: z.string().optional(), status: z.string().optional() }),
-  loader: ({ context }) =>
-    Promise.all([context.queryClient.ensureQueryData(adminCustomersQuery), context.queryClient.ensureQueryData(adminPlansQuery)]),
+  loader: ({ context }) => context.queryClient.ensureQueryData(adminCustomersQuery),
   component: CustomersPage,
   pendingComponent: RoutePending,
   errorComponent: RouteError,
@@ -71,7 +70,7 @@ function EditForm({ customer, onDone }: { customer: Profile; onDone: () => void 
   );
 }
 
-function CreateUserForm({ plans, onDone }: { plans: string[]; onDone: () => void }) {
+function CreateUserForm({ onDone }: { onDone: () => void }) {
   const queryClient = useQueryClient();
   const [form, setForm] = useState({
     full_name: "",
@@ -80,8 +79,7 @@ function CreateUserForm({ plans, onDone }: { plans: string[]; onDone: () => void
     phone: "",
     country: "",
     address: "",
-    status: "active" as "active" | "pending",
-    account_type: plans[0] ?? "Everyday Account",
+    status: "pending" as const,
   });
 
   const create = useMutation({
@@ -90,8 +88,8 @@ function CreateUserForm({ plans, onDone }: { plans: string[]; onDone: () => void
       if (!parsed.success) throw new Error(parsed.error.issues[0]?.message ?? "Invalid user details");
       return adminCreateUser({ data: parsed.data });
     },
-    onSuccess: async (res) => {
-      toast.success(res.accountNumber ? `User created with account ${res.accountNumber}.` : "User created.");
+    onSuccess: async () => {
+      toast.success("User created and placed in pending approval.");
       await queryClient.invalidateQueries({ queryKey: ["admin"] });
       onDone();
     },
@@ -126,31 +124,9 @@ function CreateUserForm({ plans, onDone }: { plans: string[]; onDone: () => void
         <Label htmlFor="create-address">Address</Label>
         <Input id="create-address" value={form.address} onChange={(e) => setForm({ ...form, address: e.target.value })} />
       </div>
-      <div className="grid gap-3 sm:grid-cols-2">
-        <div className="space-y-1.5">
-          <Label>Initial status</Label>
-          <Select value={form.status} onValueChange={(v) => setForm({ ...form, status: v === "pending" ? "pending" : "active" })}>
-            <SelectTrigger aria-label="Initial status"><SelectValue /></SelectTrigger>
-            <SelectContent>
-              <SelectItem value="active">Active (creates account)</SelectItem>
-              <SelectItem value="pending">Pending review</SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
-        {form.status === "active" ? (
-          <div className="space-y-1.5">
-            <Label>Account type</Label>
-            <Select value={form.account_type} onValueChange={(v) => setForm({ ...form, account_type: v })}>
-              <SelectTrigger aria-label="Account type"><SelectValue /></SelectTrigger>
-              <SelectContent>
-                {[...new Set([form.account_type, ...plans])].map((p) => (
-                  <SelectItem key={p} value={p}>{p}</SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-        ) : null}
-      </div>
+      <p className="rounded-2xl bg-secondary px-3 py-2 text-xs text-muted-foreground">
+        New users start as <strong className="text-foreground">Pending approval</strong> and must be approved before accessing their dashboard.
+      </p>
       <Button type="submit" disabled={create.isPending} className="h-10 w-full rounded-full bg-brand">
         {create.isPending ? "Creating…" : "Create user"}
       </Button>
@@ -160,7 +136,6 @@ function CreateUserForm({ plans, onDone }: { plans: string[]; onDone: () => void
 
 function CustomersPage() {
   const { data: customers } = useSuspenseQuery(adminCustomersQuery);
-  const { data: plans } = useSuspenseQuery(adminPlansQuery);
   const queryClient = useQueryClient();
   const params = Route.useSearch();
   const navigate = Route.useNavigate();
@@ -266,9 +241,9 @@ function CustomersPage() {
         <DialogContent className="rounded-3xl sm:max-w-md">
           <DialogHeader>
             <DialogTitle>Create user</DialogTitle>
-            <DialogDescription>Create a verified customer profile and optionally open an active account.</DialogDescription>
+            <DialogDescription>Create a customer profile. New accounts remain pending until approved.</DialogDescription>
           </DialogHeader>
-          {creating ? <CreateUserForm plans={plans} onDone={() => setCreating(false)} /> : null}
+          {creating ? <CreateUserForm onDone={() => setCreating(false)} /> : null}
         </DialogContent>
       </Dialog>
       <Dialog open={editing !== null} onOpenChange={(v) => !v && setEditing(null)}>
