@@ -19,6 +19,7 @@ import { useT } from "@/hooks/use-prefs";
 import { supabase } from "@/integrations/supabase/client";
 import { errorText, isAdminQuery, profileQuery } from "@/lib/bank";
 import { isValidPin } from "@/lib/money";
+import { shouldWaitForStaffRedirect } from "@/lib/staff-access";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/open-account")({
@@ -313,7 +314,7 @@ function OpenAccountPage() {
   const refresh = () => queryClient.invalidateQueries({ queryKey: ["profile"] });
   // The administrator is staff and never opens a customer account.
   const navigate = useNavigate();
-  const { data: isAdmin } = useQuery({ ...isAdminQuery, enabled: user !== null });
+  const { data: isAdmin, isPending: isAdminPending } = useQuery({ ...isAdminQuery, enabled: user !== null });
   useEffect(() => {
     if (isAdmin) void navigate({ to: "/admin", replace: true });
   }, [isAdmin, navigate]);
@@ -321,7 +322,7 @@ function OpenAccountPage() {
   let step = 0;
   let body = <SignupStep />;
   if (user) {
-    if (isPending) {
+    if (shouldWaitForStaffRedirect(true, isAdmin, isAdminPending) || isPending) {
       body = <RoutePending />;
     } else if (!profile) {
       body = <p role="alert" className="text-sm text-destructive">We couldn't load your profile. Please refresh the page.</p>;
