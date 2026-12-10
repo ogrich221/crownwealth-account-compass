@@ -4,7 +4,7 @@
 - [x] Sign-in, four-step account opening, password reset
 - [x] Customer dashboard
 - [x] Administrator panel
-- [ ] First administrator: Crownwealthcreditunion@hotmail.com — waits on the owner signing up and verifying this email
+- [x] Single administrator: verified Crownwealthcreditunion@hotmail.com assigned; no other administrator roles exist
 - [ ] Real identity checks, payments, bill pay, card issuing, trading, gold/silver/stock prices: wait on licensed partners / data providers
 - [ ] App store links: wait on published apps
 - [ ] Verified statistics, legal documents, social profile links, contact details: wait on the owner
@@ -32,10 +32,11 @@
 - [x] Verify ordinary signed-in users and visitors cannot use administrator actions
 - [x] Limit every table to its intended access (customers cannot change their own status, email or PIN flag; no direct balance edits)
 - [x] Savings goals only for approved customers; administrators cannot unfreeze their own account; administrator role only for verified emails
-- [ ] Assign the single administrator to Crownwealthcreditunion@hotmail.com — waits on that person signing up and verifying the email
+- [x] Assign the single administrator to verified Crownwealthcreditunion@hotmail.com
 
 ## Administrator dashboard (Dec 10)
-- [ ] Make Admin access open the administrator dashboard directly, never customer profile setup; verify with the selected administrator account
+- [x] Make Admin access open the administrator dashboard directly, never customer profile setup; verified with the selected administrator account on desktop and phone sizes
+- [x] Keep exactly one administrator and prevent any administrator from approving another administrator; a second-administrator attempt was rejected
 - [x] Add a dedicated administrator sign-up path and verification instructions; phone and desktop flows tested with simulated sign-up responses, without granting roles or sending real emails
 - [x] Administrator has no customer side: sent to the administrator dashboard, left out of user lists
 - [x] Administrator dashboard with shortcuts and a user finder

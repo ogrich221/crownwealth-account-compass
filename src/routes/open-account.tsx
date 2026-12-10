@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useHydrated, useNavigate } from "@tanstack/react-router";
 import { BadgeCheck, Check, Clock, Lock, MailCheck, Rocket, UserPlus } from "lucide-react";
 import { toast } from "sonner";
 import { z } from "zod";
@@ -308,6 +308,7 @@ function FinalStep({ status }: { status: string }) {
 }
 
 function OpenAccountPage() {
+  const hydrated = useHydrated();
   const user = useSessionUser();
   const queryClient = useQueryClient();
   const { data: profile, isPending } = useQuery({ ...profileQuery, enabled: user !== null });
@@ -320,7 +321,7 @@ function OpenAccountPage() {
   }, [isAdmin, navigate]);
 
   let step = 0;
-  let body = <SignupStep />;
+  let body = hydrated ? <SignupStep /> : <RoutePending />;
   if (user) {
     if (shouldWaitForStaffRedirect(true, isAdmin, isAdminPending) || isPending) {
       body = <RoutePending />;
