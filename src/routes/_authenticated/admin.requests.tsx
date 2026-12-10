@@ -54,14 +54,14 @@ function RequestsPage() {
 
   return (
     <>
-      <section className="rounded-3xl border border-border bg-card p-6 shadow-soft">
+      <section className="admin-glass rounded-3xl p-6">
         <h1 className="text-2xl font-extrabold">Customer support requests</h1>
         {support.length === 0 ? (
           <p className="mt-3 text-sm text-muted-foreground">No support requests yet.</p>
         ) : (
           <ul className="mt-4 space-y-3">
             {support.map((r) => (
-              <li key={r.id} className="rounded-2xl border border-border p-4">
+              <li key={r.id} className="admin-glass-subtle rounded-2xl p-4">
                 <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
                   <p className="truncate text-sm font-bold">{r.subject}</p>
                   <StatusBadge status={r.status} admin />
@@ -83,7 +83,7 @@ function RequestsPage() {
           </ul>
         )}
       </section>
-      <section className="rounded-3xl border border-border bg-card p-6 shadow-soft">
+      <section className="admin-glass rounded-3xl p-6">
         <h2 className="text-xl font-extrabold">Card requests</h2>
         {cards.length === 0 ? (
           <p className="mt-3 text-sm text-muted-foreground">No card requests yet.</p>

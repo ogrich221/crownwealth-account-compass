@@ -112,7 +112,7 @@ function AdminTransactionsPage() {
   });
 
   return (
-    <section className="rounded-3xl border border-border bg-card p-6 shadow-soft">
+    <section className="admin-glass rounded-3xl p-6">
       <h1 className="text-2xl font-extrabold">Transaction management</h1>
       <div className="mt-4 grid gap-3 md:grid-cols-[minmax(0,1fr)_12rem_12rem]">
         <div className="relative">
@@ -186,7 +186,7 @@ function AdminTransactionsPage() {
         </ul>
       )}
       <Dialog open={editing !== null} onOpenChange={(v) => !v && setEditing(null)}>
-        <DialogContent className="rounded-3xl sm:max-w-md">
+        <DialogContent className="admin-glass-dialog rounded-3xl sm:max-w-md">
           <DialogHeader>
             <DialogTitle>Edit transaction</DialogTitle>
             <DialogDescription>

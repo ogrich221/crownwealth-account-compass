@@ -176,7 +176,7 @@ function CustomersPage() {
   });
 
   return (
-    <section className="rounded-3xl border border-border bg-card p-6 shadow-soft">
+    <section className="admin-glass rounded-3xl p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-extrabold">All users</h1>
@@ -238,7 +238,7 @@ function CustomersPage() {
         </ul>
       )}
       <Dialog open={creating} onOpenChange={setCreating}>
-        <DialogContent className="rounded-3xl sm:max-w-md">
+        <DialogContent className="admin-glass-dialog rounded-3xl sm:max-w-md">
           <DialogHeader>
             <DialogTitle>Create user</DialogTitle>
             <DialogDescription>Create a customer profile. New accounts remain pending until approved.</DialogDescription>
@@ -247,7 +247,7 @@ function CustomersPage() {
         </DialogContent>
       </Dialog>
       <Dialog open={editing !== null} onOpenChange={(v) => !v && setEditing(null)}>
-        <DialogContent className="rounded-3xl sm:max-w-md">
+        <DialogContent className="admin-glass-dialog rounded-3xl sm:max-w-md">
           <DialogHeader>
             <DialogTitle>Customer profile</DialogTitle>
             <DialogDescription>{editing?.email}</DialogDescription>
@@ -256,7 +256,7 @@ function CustomersPage() {
         </DialogContent>
       </Dialog>
       <Dialog open={deleting !== null} onOpenChange={(v) => !v && setDeleting(null)}>
-        <DialogContent className="rounded-3xl sm:max-w-md">
+        <DialogContent className="admin-glass-dialog rounded-3xl sm:max-w-md">
           <DialogHeader>
             <DialogTitle>Delete user</DialogTitle>
             <DialogDescription>

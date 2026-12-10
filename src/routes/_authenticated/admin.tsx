@@ -35,15 +35,15 @@ const NAV: { to: string; label: string; Icon: LucideIcon }[] = [
 function AdminLayout() {
   const signOut = useSignOut();
   return (
-    <div className="min-h-screen bg-secondary/60">
-      <header className="bg-navy text-navy-foreground">
+    <div className="min-h-screen bg-admin-canvas">
+      <header className="sticky top-0 z-30 admin-glass-header text-navy-foreground">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4">
           <div className="flex min-w-0 items-center gap-3">
             <Link to="/admin" aria-label="Administrator dashboard"><Logo inverted /></Link>
-            <span className="hidden rounded-full bg-navy-soft px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest sm:inline">Administration</span>
+            <span className="hidden rounded-full border border-navy-foreground/15 bg-navy-foreground/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest sm:inline">Administration</span>
           </div>
           <div className="flex items-center gap-1">
-            <Button variant="ghost" size="sm" className="rounded-full text-navy-foreground hover:bg-navy-soft hover:text-navy-foreground" onClick={signOut}>
+            <Button variant="ghost" size="sm" className="rounded-full text-navy-foreground hover:bg-navy-foreground/12 hover:text-navy-foreground" onClick={signOut}>
               <LogOut /> <span className="hidden sm:inline">Sign out</span>
             </Button>
           </div>
@@ -55,7 +55,7 @@ function AdminLayout() {
                 <Link
                   to={n.to}
                   activeOptions={{ exact: true }}
-                  className="flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-medium text-navy-foreground/70 hover:text-navy-foreground data-[status=active]:bg-navy-foreground data-[status=active]:text-navy"
+                  className="flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-medium text-navy-foreground/75 transition-colors hover:bg-navy-foreground/10 hover:text-navy-foreground data-[status=active]:bg-navy-foreground data-[status=active]:text-navy data-[status=active]:shadow-sm"
                 >
                   <n.Icon className="size-4 shrink-0" aria-hidden="true" />
                   {n.label}
