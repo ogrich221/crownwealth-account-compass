@@ -11,6 +11,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { adminSignupInput } from "@/lib/admin-signup";
 
 export const Route = createFileRoute("/admin-signup")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: "Administrator sign-up — Crownwealth Bank" },

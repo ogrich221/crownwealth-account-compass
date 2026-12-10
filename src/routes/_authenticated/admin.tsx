@@ -12,6 +12,7 @@ import { supabase } from "@/integrations/supabase/client";
 // The page gate only hides the screens: every table and action behind them re-checks the
 // administrator role in the database.
 export const Route = createFileRoute("/_authenticated/admin")({
+  staticData: { sitemap: false },
   beforeLoad: async ({ context }) => {
     const { data, error } = await supabase.rpc("has_role", { _user_id: context.user.id, _role: "admin" });
     if (error || data !== true) throw redirect({ to: "/dashboard" });

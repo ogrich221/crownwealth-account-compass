@@ -12,6 +12,7 @@ import { adminCardRequestsQuery, adminSupportQuery, dateTime } from "@/lib/admin
 
 
 export const Route = createFileRoute("/_authenticated/admin/requests")({
+  staticData: { sitemap: false },
   loader: ({ context }) =>
     Promise.all([context.queryClient.ensureQueryData(adminSupportQuery), context.queryClient.ensureQueryData(adminCardRequestsQuery)]),
   component: RequestsPage,

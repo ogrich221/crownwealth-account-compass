@@ -16,6 +16,7 @@ const DESCRIPTION =
   "Smart, secure, and beautifully simple banking designed around your everyday life. Open a Crownwealth Bank account in four steps.";
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   loader: ({ context }) => context.queryClient.ensureQueryData(siteQuery),
   head: () => ({
     meta: [

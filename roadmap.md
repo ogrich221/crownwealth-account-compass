@@ -42,3 +42,6 @@
 - [x] Administrator dashboard with shortcuts and a user finder
 - [x] Back and Forward keys on every page except the homepage
 - [x] Bank logo on loading screens
+
+## SEO (Dec 10)
+- [x] Add a sitemap listing the public pages and reference it from the crawler rules

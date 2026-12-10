@@ -23,6 +23,7 @@ import { shouldWaitForStaffRedirect } from "@/lib/staff-access";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/open-account")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: "Open an Account — Crownwealth Bank" },

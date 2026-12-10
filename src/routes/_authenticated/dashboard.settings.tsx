@@ -12,6 +12,7 @@ import { profileQuery } from "@/lib/bank";
 import { isValidPin } from "@/lib/money";
 
 export const Route = createFileRoute("/_authenticated/dashboard/settings")({
+  staticData: { sitemap: false },
   component: SettingsPage,
 });
 

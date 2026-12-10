@@ -9,6 +9,7 @@ import { useT } from "@/hooks/use-prefs";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/reset-password")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: "Choose a new password — Crownwealth Bank" },

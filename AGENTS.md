@@ -64,3 +64,4 @@ Common findings:
 - Back/Forward keys are `HistoryNav`, placed on every page except the homepage; forward availability is tracked in `src/lib/history-nav.ts` from the root route. Why: owner wants simple back-and-forth navigation.
 - `/admin-signup` creates only a sign-in and explains email verification; never expose the selected owner's email or grant roles from that page. Why: registration is not administrator authorization.
 - Shared `Input` renders the show/hide eye for `type="password"`; recovery links use `/auth?mode=forgot`. Why: every password field and sign-up flow gets consistent controls.
+- Every route sets `staticData.sitemap` (`true`, `false`, or `"exclude-subtree"` on a private parent); `/sitemap.xml` is derived from the router by `src/lib/sitemap.ts` plus published articles. Why: the sitemap follows the pages without a hand-kept URL list.

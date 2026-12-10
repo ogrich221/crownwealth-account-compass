@@ -11,6 +11,7 @@ import { useT } from "@/hooks/use-prefs";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/auth")({
+  staticData: { sitemap: false },
   validateSearch: (search: Record<string, unknown>): { mode?: string } =>
     typeof search["mode"] === "string" ? { mode: search["mode"] } : {},
   head: () => ({

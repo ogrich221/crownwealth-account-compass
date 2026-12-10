@@ -12,6 +12,7 @@ import { accountQuery, cardRequestsQuery, currentUserId, errorText, profileQuery
 import { siteQuery } from "@/lib/site.functions";
 
 export const Route = createFileRoute("/_authenticated/dashboard/cards")({
+  staticData: { sitemap: false },
   loader: ({ context }) =>
     Promise.all([
       context.queryClient.ensureQueryData(siteQuery),

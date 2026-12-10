@@ -14,6 +14,7 @@ import { accountQuery, profileQuery, transactionsQuery } from "@/lib/bank";
 import { availableCents, formatMoney, isMoneyIn } from "@/lib/money";
 
 export const Route = createFileRoute("/_authenticated/dashboard/")({
+  staticData: { sitemap: false },
   loader: ({ context }) =>
     Promise.all([context.queryClient.ensureQueryData(accountQuery), context.queryClient.ensureQueryData(transactionsQuery)]),
   component: Overview,

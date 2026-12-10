@@ -13,6 +13,7 @@ import { currentUserId, goalsQuery } from "@/lib/bank";
 import { formatMoney, parseAmountToCents } from "@/lib/money";
 
 export const Route = createFileRoute("/_authenticated/dashboard/savings")({
+  staticData: { sitemap: false },
   loader: ({ context }) => context.queryClient.ensureQueryData(goalsQuery),
   component: SavingsPage,
   pendingComponent: RoutePending,
