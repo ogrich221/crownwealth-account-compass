@@ -1,16 +1,21 @@
 import { useState } from "react";
 import { useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
-import { Search } from "lucide-react";
+import { Pencil, Search } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { StatusBadge } from "@/components/bank/StatusBadge";
 import { kindLabel } from "@/components/bank/TxList";
 import { RouteError, RouteNotFound, RoutePending } from "@/components/site/RouteStates";
 import { supabase } from "@/integrations/supabase/client";
+import type { Tables } from "@/integrations/supabase/types";
 import { adminTransactionsQuery, dateTime } from "@/lib/admin";
+import { normalizeIsoDateTime, toDateTimeLocalValue } from "@/lib/admin-actions";
+import { adminUpdateTransaction } from "@/lib/admin-actions.functions";
 import { errorText } from "@/lib/bank";
 import { formatMoney } from "@/lib/money";
 
@@ -22,6 +27,61 @@ export const Route = createFileRoute("/_authenticated/admin/transactions")({
   notFoundComponent: RouteNotFound,
 });
 
+type TxRow = Tables<"transactions"> & {
+  profiles: { full_name: string | null; email: string | null } | null;
+};
+
+function EditTransactionForm({ tx, onDone }: { tx: TxRow; onDone: () => void }) {
+  const queryClient = useQueryClient();
+  const [description, setDescription] = useState(tx.description ?? "");
+  const [dateTimeValue, setDateTimeValue] = useState(() => toDateTimeLocalValue(tx.created_at));
+
+  const save = useMutation({
+    mutationFn: async () => {
+      const trimmed = description.trim();
+      if (!trimmed) throw new Error("Enter a transaction narration");
+      const createdAt = normalizeIsoDateTime(dateTimeValue);
+      return adminUpdateTransaction({
+        data: { id: tx.id, description: trimmed, createdAt },
+      });
+    },
+    onSuccess: async () => {
+      toast.success("Transaction details updated.");
+      await queryClient.invalidateQueries({ queryKey: ["admin"] });
+      onDone();
+    },
+    onError: (e) => toast.error(errorText(e)),
+  });
+
+  return (
+    <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); save.mutate(); }}>
+      <div className="space-y-1.5">
+        <Label htmlFor="tx-narration">Narration</Label>
+        <Input
+          id="tx-narration"
+          maxLength={200}
+          required
+          value={description}
+          onChange={(e) => setDescription(e.target.value)}
+        />
+      </div>
+      <div className="space-y-1.5">
+        <Label htmlFor="tx-datetime">Date &amp; time</Label>
+        <Input
+          id="tx-datetime"
+          type="datetime-local"
+          required
+          value={dateTimeValue}
+          onChange={(e) => setDateTimeValue(e.target.value)}
+        />
+      </div>
+      <Button type="submit" disabled={save.isPending} className="h-10 w-full rounded-full bg-brand">
+        {save.isPending ? "Saving…" : "Save changes"}
+      </Button>
+    </form>
+  );
+}
+
 function AdminTransactionsPage() {
   const { data: txs } = useSuspenseQuery(adminTransactionsQuery);
   const queryClient = useQueryClient();
@@ -29,6 +89,7 @@ function AdminTransactionsPage() {
   const [status, setStatus] = useState("review");
   const [kind, setKind] = useState("all");
   const [notes, setNotes] = useState<Record<string, string>>({});
+  const [editing, setEditing] = useState<TxRow | null>(null);
   const q = search.trim().toLowerCase();
   const shown = txs.filter(
     (t) =>
@@ -100,7 +161,12 @@ function AdminTransactionsPage() {
                       {t.description || "No description"}{t.counterparty ? ` · to/from ${t.counterparty}` : ""}{t.admin_note ? ` · note: ${t.admin_note}` : ""}
                     </p>
                   </div>
-                  <p className="text-base font-extrabold">{formatMoney(t.amount_cents)}</p>
+                  <div className="flex flex-col items-end gap-1.5">
+                    <p className="text-base font-extrabold">{formatMoney(t.amount_cents)}</p>
+                    <Button size="sm" variant="ghost" className="h-7 rounded-full px-2.5 text-xs" onClick={() => setEditing(t)}>
+                      <Pencil className="size-3" aria-hidden="true" /> Edit
+                    </Button>
+                  </div>
                 </div>
                 {open ? (
                   <div className="mt-3 grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto]">
@@ -119,6 +185,17 @@ function AdminTransactionsPage() {
           })}
         </ul>
       )}
+      <Dialog open={editing !== null} onOpenChange={(v) => !v && setEditing(null)}>
+        <DialogContent className="rounded-3xl sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>Edit transaction</DialogTitle>
+            <DialogDescription>
+              {editing ? `${kindLabel(editing.kind)} · ${formatMoney(editing.amount_cents)} · ${editing.profiles?.full_name ?? "Customer"}` : ""}
+            </DialogDescription>
+          </DialogHeader>
+          {editing ? <EditTransactionForm key={editing.id} tx={editing} onDone={() => setEditing(null)} /> : null}
+        </DialogContent>
+      </Dialog>
     </section>
   );
 }
