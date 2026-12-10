@@ -36,7 +36,7 @@ function SystemPage() {
               <li key={r.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 py-3">
                 <div className="min-w-0">
                   <p className="truncate text-sm font-bold">{p?.full_name ?? "Administrator"}</p>
-                  <p className="truncate text-xs text-muted-foreground">{p?.email}</p>
+                  <p className="truncate text-xs text-muted-foreground">{p?.email ?? (r.user_id === user.id ? user.email : null)}</p>
                 </div>
                 {r.user_id === user.id ? <span className="text-xs text-muted-foreground">You</span> : null}
               </li>

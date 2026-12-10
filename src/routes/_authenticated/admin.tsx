@@ -1,6 +1,9 @@
 import { createFileRoute, Link, Outlet, redirect } from "@tanstack/react-router";
-import { ArrowLeft, LogOut } from "lucide-react";
+import {
+  FileText, LayoutDashboard, LifeBuoy, ListOrdered, LogOut, ShieldCheck, Users, Wallet, type LucideIcon,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { HistoryNav } from "@/components/site/HistoryNav";
 import { Logo } from "@/components/site/Logo";
 import { RouteError, RouteNotFound, RoutePending } from "@/components/site/RouteStates";
 import { useSignOut } from "@/hooks/use-session";
@@ -20,14 +23,14 @@ export const Route = createFileRoute("/_authenticated/admin")({
   notFoundComponent: RouteNotFound,
 });
 
-const NAV = [
-  { to: "/admin", label: "Dashboard" },
-  { to: "/admin/customers", label: "Customers" },
-  { to: "/admin/accounts", label: "Accounts" },
-  { to: "/admin/transactions", label: "Transactions" },
-  { to: "/admin/requests", label: "Support & cards" },
-  { to: "/admin/content", label: "Website" },
-  { to: "/admin/system", label: "Roles & audit" },
+const NAV: { to: string; label: string; Icon: LucideIcon }[] = [
+  { to: "/admin", label: "Dashboard", Icon: LayoutDashboard },
+  { to: "/admin/customers", label: "Users", Icon: Users },
+  { to: "/admin/accounts", label: "Accounts", Icon: Wallet },
+  { to: "/admin/transactions", label: "Transactions", Icon: ListOrdered },
+  { to: "/admin/requests", label: "Support & cards", Icon: LifeBuoy },
+  { to: "/admin/content", label: "Website", Icon: FileText },
+  { to: "/admin/system", label: "Roles & audit", Icon: ShieldCheck },
 ];
 
 function AdminLayout() {
@@ -37,13 +40,10 @@ function AdminLayout() {
       <header className="bg-navy text-navy-foreground">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4">
           <div className="flex min-w-0 items-center gap-3">
-            <Logo inverted />
+            <Link to="/admin" aria-label="Administrator dashboard"><Logo inverted /></Link>
             <span className="hidden rounded-full bg-navy-soft px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest sm:inline">Administration</span>
           </div>
           <div className="flex items-center gap-1">
-            <Button asChild variant="ghost" size="sm" className="rounded-full text-navy-foreground hover:bg-navy-soft hover:text-navy-foreground">
-              <Link to="/dashboard"><ArrowLeft /> <span className="hidden sm:inline">Customer view</span></Link>
-            </Button>
             <Button variant="ghost" size="sm" className="rounded-full text-navy-foreground hover:bg-navy-soft hover:text-navy-foreground" onClick={signOut}>
               <LogOut /> <span className="hidden sm:inline">Sign out</span>
             </Button>
@@ -56,8 +56,9 @@ function AdminLayout() {
                 <Link
                   to={n.to}
                   activeOptions={{ exact: true }}
-                  className="block whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-medium text-navy-foreground/70 hover:text-navy-foreground data-[status=active]:bg-navy-foreground data-[status=active]:text-navy"
+                  className="flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-medium text-navy-foreground/70 hover:text-navy-foreground data-[status=active]:bg-navy-foreground data-[status=active]:text-navy"
                 >
+                  <n.Icon className="size-4 shrink-0" aria-hidden="true" />
                   {n.label}
                 </Link>
               </li>
@@ -66,6 +67,7 @@ function AdminLayout() {
         </nav>
       </header>
       <main className="mx-auto max-w-7xl space-y-5 px-4 py-6">
+        <HistoryNav />
         <Outlet />
       </main>
     </div>

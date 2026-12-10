@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { HistoryNav } from "@/components/site/HistoryNav";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 
@@ -34,6 +35,7 @@ function LegalPage() {
     <div className="min-h-screen bg-background">
       <SiteHeader />
       <main className="mx-auto max-w-2xl px-4 py-14">
+        <HistoryNav className="mb-8" />
         <h1 className="text-3xl font-extrabold sm:text-4xl">Legal information</h1>
         {SECTIONS.map((s) => (
           <section key={s.id} id={s.id} className="mt-10">

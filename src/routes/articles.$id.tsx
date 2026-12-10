@@ -2,6 +2,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { RouteError, RouteNotFound } from "@/components/site/RouteStates";
+import { HistoryNav } from "@/components/site/HistoryNav";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { articleQuery } from "@/lib/site.functions";
@@ -32,6 +33,7 @@ function ArticlePage() {
     <div className="min-h-screen bg-background">
       <SiteHeader />
       <main className="mx-auto max-w-2xl px-4 py-14">
+        <HistoryNav className="mb-6" />
         <Link to="/" hash="news" className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline">
           <ArrowLeft className="size-4" aria-hidden="true" /> All articles
         </Link>

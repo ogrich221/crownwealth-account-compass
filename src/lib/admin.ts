@@ -5,9 +5,15 @@ import { supabase } from "@/integrations/supabase/client";
 export const adminCustomersQuery = queryOptions({
   queryKey: ["admin", "customers"],
   queryFn: async () => {
-    const { data, error } = await supabase.from("profiles").select("*").order("created_at", { ascending: false }).limit(1000);
-    if (error) throw error;
-    return data;
+    // The administrator is staff, not a customer, so their record never appears among users.
+    const [profiles, roles] = await Promise.all([
+      supabase.from("profiles").select("*").order("created_at", { ascending: false }).limit(1000),
+      supabase.from("user_roles").select("user_id").eq("role", "admin"),
+    ]);
+    if (profiles.error) throw profiles.error;
+    if (roles.error) throw roles.error;
+    const staff = new Set(roles.data.map((r) => r.user_id));
+    return profiles.data.filter((p) => !staff.has(p.id));
   },
 });
 

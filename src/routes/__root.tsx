@@ -15,6 +15,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Toaster } from "@/components/ui/sonner";
 import { PrefsProvider } from "@/hooks/use-prefs";
 import { supabase } from "@/integrations/supabase/client";
+import { loadHistoryMax, recordHistory } from "@/lib/history-nav";
 import { languageFor, parsePrefs, type Dictionary, type Prefs } from "@/lib/i18n";
 import { dictionaryQuery, prefsQuery } from "@/lib/i18n.functions";
 
@@ -152,6 +153,13 @@ function RootComponent() {
     });
     return () => data.subscription.unsubscribe();
   }, [router, queryClient]);
+
+  useEffect(() => {
+    loadHistoryMax(router.history.location.state.__TSR_index);
+    return router.history.subscribe(({ location, action }) => {
+      recordHistory(location.state.__TSR_index, action.type === "PUSH");
+    });
+  }, [router]);
 
   return (
     <QueryClientProvider client={queryClient}>

@@ -32,3 +32,9 @@
 - [x] Limit every table to its intended access (customers cannot change their own status, email or PIN flag; no direct balance edits)
 - [x] Savings goals only for approved customers; administrators cannot unfreeze their own account; administrator role only for verified emails
 - [ ] Name the single administrator — waits on the owner's email, and on that person signing up and verifying it
+
+## Administrator dashboard (Dec 10)
+- [ ] Administrator has no customer side: sent to the administrator dashboard, left out of user lists
+- [ ] Administrator dashboard with shortcuts and a user finder
+- [ ] Back and Forward keys on every page except the homepage
+- [ ] Bank logo on loading screens

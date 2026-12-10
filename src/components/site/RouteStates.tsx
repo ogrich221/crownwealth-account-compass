@@ -1,5 +1,7 @@
 import { Link, useRouter, type ErrorComponentProps } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import { Logo } from "./Logo";
 
 export function RouteError({ error, reset }: ErrorComponentProps) {
   const router = useRouter();
@@ -33,10 +35,27 @@ export function RouteNotFound() {
   );
 }
 
-export function RoutePending() {
+function BrandLoading({ className }: { className: string }) {
   return (
-    <div className="grid min-h-[40vh] place-items-center" role="status" aria-label="Loading">
-      <div className="size-8 animate-spin rounded-full border-2 border-border border-t-primary" />
+    <div className={cn("grid place-items-center px-4", className)} role="status" aria-label="Loading">
+      <div className="flex flex-col items-center gap-5">
+        <div className="animate-pulse">
+          <Logo className="scale-125" />
+        </div>
+        <div className="h-1 w-32 overflow-hidden rounded-full bg-border">
+          <div className="loading-bar h-full w-1/3 rounded-full bg-primary" />
+        </div>
+      </div>
     </div>
   );
+}
+
+/** Loading state inside a page that already has its frame. */
+export function RoutePending() {
+  return <BrandLoading className="min-h-[50vh]" />;
+}
+
+/** Loading state when nothing else is on screen yet. */
+export function ScreenPending() {
+  return <BrandLoading className="min-h-screen bg-background" />;
 }

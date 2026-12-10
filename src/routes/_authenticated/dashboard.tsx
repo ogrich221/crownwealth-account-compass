@@ -1,7 +1,7 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { createFileRoute, Link, Outlet } from "@tanstack/react-router";
+import { createFileRoute, Link, Outlet, redirect } from "@tanstack/react-router";
 import {
-  CreditCard, Home, LifeBuoy, LineChart, ListOrdered, LogOut, PiggyBank, Settings, ShieldCheck, type LucideIcon,
+  CreditCard, Home, LifeBuoy, LineChart, ListOrdered, LogOut, PiggyBank, Settings, type LucideIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/site/Logo";
@@ -10,8 +10,11 @@ import { useSignOut } from "@/hooks/use-session";
 import { isAdminQuery, profileQuery } from "@/lib/bank";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
-  loader: ({ context }) =>
-    Promise.all([context.queryClient.ensureQueryData(profileQuery), context.queryClient.ensureQueryData(isAdminQuery)]),
+  // The administrator has no customer side: their home is the administrator dashboard.
+  beforeLoad: async ({ context }) => {
+    if (await context.queryClient.ensureQueryData(isAdminQuery)) throw redirect({ to: "/admin" });
+  },
+  loader: ({ context }) => context.queryClient.ensureQueryData(profileQuery),
   head: () => ({ meta: [{ title: "My dashboard — Crownwealth Bank" }, { name: "robots", content: "noindex" }] }),
   component: DashboardLayout,
   pendingComponent: RoutePending,
@@ -38,7 +41,6 @@ const STATUS_COPY: Record<string, { title: string; text: string }> = {
 
 function DashboardLayout() {
   const { data: profile } = useSuspenseQuery(profileQuery);
-  const { data: isAdmin } = useSuspenseQuery(isAdminQuery);
   const signOut = useSignOut();
   const status = profile?.status ?? "incomplete";
   const blocked = STATUS_COPY[status];
@@ -49,11 +51,6 @@ function DashboardLayout() {
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4">
           <Link to="/" aria-label="Crownwealth Bank home"><Logo /></Link>
           <div className="flex items-center gap-2">
-            {isAdmin ? (
-              <Button asChild variant="outline" size="sm" className="rounded-full">
-                <Link to="/admin"><ShieldCheck /> Admin</Link>
-              </Button>
-            ) : null}
             <Button variant="ghost" size="sm" className="rounded-full" onClick={signOut}>
               <LogOut /> <span className="hidden sm:inline">Sign out</span>
             </Button>

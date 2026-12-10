@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { BadgeCheck, Check, Clock, Lock, MailCheck, Rocket, UserPlus } from "lucide-react";
 import { toast } from "sonner";
 import { z } from "zod";
@@ -15,7 +15,7 @@ import { RoutePending } from "@/components/site/RouteStates";
 import { SocialButtons } from "@/components/site/SocialButtons";
 import { useSessionUser } from "@/hooks/use-session";
 import { supabase } from "@/integrations/supabase/client";
-import { errorText, profileQuery } from "@/lib/bank";
+import { errorText, isAdminQuery, profileQuery } from "@/lib/bank";
 import { isValidPin } from "@/lib/money";
 import { cn } from "@/lib/utils";
 
@@ -305,6 +305,12 @@ function OpenAccountPage() {
   const queryClient = useQueryClient();
   const { data: profile, isPending } = useQuery({ ...profileQuery, enabled: user !== null });
   const refresh = () => queryClient.invalidateQueries({ queryKey: ["profile"] });
+  // The administrator is staff and never opens a customer account.
+  const navigate = useNavigate();
+  const { data: isAdmin } = useQuery({ ...isAdminQuery, enabled: user !== null });
+  useEffect(() => {
+    if (isAdmin) void navigate({ to: "/admin", replace: true });
+  }, [isAdmin, navigate]);
 
   let step = 0;
   let body = <SignupStep />;
@@ -330,7 +336,10 @@ function OpenAccountPage() {
   return (
     <div className="min-h-screen bg-soft px-4 py-10">
       <div className="mx-auto w-full max-w-lg">
-        <Link to="/" aria-label="Crownwealth Bank home" className="inline-block"><Logo /></Link>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <Link to="/" aria-label="Crownwealth Bank home" className="inline-block"><Logo /></Link>
+          <HistoryNav />
+        </div>
         <h1 className="mt-8 text-3xl font-extrabold">Open an Account in Four Steps.</h1>
         <div className="mt-6"><Progress step={step} /></div>
         <div key={step} className="mt-6 animate-in fade-in slide-in-from-bottom-2 rounded-3xl border border-border bg-card p-6 shadow-soft duration-500 sm:p-8">

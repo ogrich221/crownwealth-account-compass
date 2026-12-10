@@ -62,6 +62,7 @@ export const UI_STRINGS: string[] = [
   "Explore Checking",
   "FAQ",
   "Flexible savings goals",
+  "Forward",
   "Free eligible transfers",
   "From the blog",
   "General information only",
