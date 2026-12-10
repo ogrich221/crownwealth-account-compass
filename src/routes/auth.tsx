@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { AuthShell, Divider } from "@/components/site/AuthShell";
 import { SocialButtons } from "@/components/site/SocialButtons";
 import { useSessionUser } from "@/hooks/use-session";
+import { useT } from "@/hooks/use-prefs";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/auth")({
@@ -24,6 +25,7 @@ export const Route = createFileRoute("/auth")({
 });
 
 function AuthPage() {
+  const t = useT();
   const navigate = useNavigate();
   const user = useSessionUser();
   const [mode, setMode] = useState<"signin" | "forgot">("signin");
@@ -104,6 +106,12 @@ function AuthPage() {
         New to Crownwealth?{" "}
         <Link to="/open-account" className="font-semibold text-primary hover:underline">
           Open an account
+        </Link>
+      </p>
+      <p className="mt-3 text-center text-sm text-muted-foreground">
+        {t("Site owner?")}{" "}
+        <Link to="/admin-signup" className="font-semibold text-primary hover:underline">
+          {t("Administrator sign-up")}
         </Link>
       </p>
     </AuthShell>

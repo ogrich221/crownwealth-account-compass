@@ -34,6 +34,7 @@
 - [ ] Assign the single administrator to Crownwealthcreditunion@hotmail.com — waits on that person signing up and verifying the email
 
 ## Administrator dashboard (Dec 10)
+- [x] Add a dedicated administrator sign-up path and verification instructions; phone and desktop flows tested with simulated sign-up responses, without granting roles or sending real emails
 - [x] Administrator has no customer side: sent to the administrator dashboard, left out of user lists
 - [x] Administrator dashboard with shortcuts and a user finder
 - [x] Back and Forward keys on every page except the homepage

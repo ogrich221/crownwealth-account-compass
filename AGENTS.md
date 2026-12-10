@@ -62,3 +62,4 @@ Common findings:
 - The administrator is staff only: `/dashboard` and `/open-account` send them to `/admin`, and `adminCustomersQuery` leaves administrators out of every user list. Why: owner wants the administrator to have a dashboard, not a customer profile.
 - Loading states use `RoutePending` (inside a page frame) or `ScreenPending` (router default, blank screen), both showing the bank logo. Why: owner wants the logo on every loading screen.
 - Back/Forward keys are `HistoryNav`, placed on every page except the homepage; forward availability is tracked in `src/lib/history-nav.ts` from the root route. Why: owner wants simple back-and-forth navigation.
+- `/admin-signup` creates only a sign-in and explains email verification; never expose the selected owner's email or grant roles from that page. Why: registration is not administrator authorization.

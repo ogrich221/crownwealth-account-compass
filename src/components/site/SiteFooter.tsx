@@ -113,6 +113,11 @@ export function SiteFooter() {
                   {t("Admin access")}
                 </Link>
               </li>
+              <li>
+                <Link to="/admin-signup" className="hover:text-navy-foreground">
+                  {t("Administrator sign-up")}
+                </Link>
+              </li>
               {LEGAL.map((l) => (
                 <li key={l.hash}>
                   <Link to="/legal" hash={l.hash} className="hover:text-navy-foreground">
