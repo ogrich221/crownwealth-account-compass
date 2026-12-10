@@ -21,7 +21,6 @@ import { Route as AuthenticatedDashboardRouteImport } from './routes/_authentica
 import { Route as ArticlesIdRouteImport } from './routes/articles.$id'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
 import { Route as AuthenticatedAdminAccountsRouteImport } from './routes/_authenticated/admin.accounts'
-import { Route as AuthenticatedAdminContentRouteImport } from './routes/_authenticated/admin.content'
 import { Route as AuthenticatedAdminCustomersRouteImport } from './routes/_authenticated/admin.customers'
 import { Route as AuthenticatedAdminRequestsRouteImport } from './routes/_authenticated/admin.requests'
 import { Route as AuthenticatedAdminSystemRouteImport } from './routes/_authenticated/admin.system'
@@ -92,12 +91,6 @@ const AuthenticatedAdminAccountsRoute =
   AuthenticatedAdminAccountsRouteImport.update({
     id: '/accounts',
     path: '/accounts',
-    getParentRoute: () => AuthenticatedAdminRoute,
-  } as any)
-const AuthenticatedAdminContentRoute =
-  AuthenticatedAdminContentRouteImport.update({
-    id: '/content',
-    path: '/content',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 const AuthenticatedAdminCustomersRoute =
@@ -178,7 +171,6 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof AuthenticatedDashboardRouteWithChildren
   '/articles/$id': typeof ArticlesIdRoute
   '/admin/accounts': typeof AuthenticatedAdminAccountsRoute
-  '/admin/content': typeof AuthenticatedAdminContentRoute
   '/admin/customers': typeof AuthenticatedAdminCustomersRoute
   '/admin/requests': typeof AuthenticatedAdminRequestsRoute
   '/admin/system': typeof AuthenticatedAdminSystemRoute
@@ -201,7 +193,6 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/articles/$id': typeof ArticlesIdRoute
   '/admin/accounts': typeof AuthenticatedAdminAccountsRoute
-  '/admin/content': typeof AuthenticatedAdminContentRoute
   '/admin/customers': typeof AuthenticatedAdminCustomersRoute
   '/admin/requests': typeof AuthenticatedAdminRequestsRoute
   '/admin/system': typeof AuthenticatedAdminSystemRoute
@@ -228,7 +219,6 @@ export interface FileRoutesById {
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRouteWithChildren
   '/articles/$id': typeof ArticlesIdRoute
   '/_authenticated/admin/accounts': typeof AuthenticatedAdminAccountsRoute
-  '/_authenticated/admin/content': typeof AuthenticatedAdminContentRoute
   '/_authenticated/admin/customers': typeof AuthenticatedAdminCustomersRoute
   '/_authenticated/admin/requests': typeof AuthenticatedAdminRequestsRoute
   '/_authenticated/admin/system': typeof AuthenticatedAdminSystemRoute
@@ -255,7 +245,6 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/articles/$id'
     | '/admin/accounts'
-    | '/admin/content'
     | '/admin/customers'
     | '/admin/requests'
     | '/admin/system'
@@ -278,7 +267,6 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/articles/$id'
     | '/admin/accounts'
-    | '/admin/content'
     | '/admin/customers'
     | '/admin/requests'
     | '/admin/system'
@@ -304,7 +292,6 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard'
     | '/articles/$id'
     | '/_authenticated/admin/accounts'
-    | '/_authenticated/admin/content'
     | '/_authenticated/admin/customers'
     | '/_authenticated/admin/requests'
     | '/_authenticated/admin/system'
@@ -416,13 +403,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminAccountsRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
-    '/_authenticated/admin/content': {
-      id: '/_authenticated/admin/content'
-      path: '/content'
-      fullPath: '/admin/content'
-      preLoaderRoute: typeof AuthenticatedAdminContentRouteImport
-      parentRoute: typeof AuthenticatedAdminRoute
-    }
     '/_authenticated/admin/customers': {
       id: '/_authenticated/admin/customers'
       path: '/customers'
@@ -505,7 +485,6 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminAccountsRoute: typeof AuthenticatedAdminAccountsRoute
-  AuthenticatedAdminContentRoute: typeof AuthenticatedAdminContentRoute
   AuthenticatedAdminCustomersRoute: typeof AuthenticatedAdminCustomersRoute
   AuthenticatedAdminRequestsRoute: typeof AuthenticatedAdminRequestsRoute
   AuthenticatedAdminSystemRoute: typeof AuthenticatedAdminSystemRoute
@@ -515,7 +494,6 @@ interface AuthenticatedAdminRouteChildren {
 
 const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminAccountsRoute: AuthenticatedAdminAccountsRoute,
-  AuthenticatedAdminContentRoute: AuthenticatedAdminContentRoute,
   AuthenticatedAdminCustomersRoute: AuthenticatedAdminCustomersRoute,
   AuthenticatedAdminRequestsRoute: AuthenticatedAdminRequestsRoute,
   AuthenticatedAdminSystemRoute: AuthenticatedAdminSystemRoute,

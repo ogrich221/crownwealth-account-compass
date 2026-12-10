@@ -150,7 +150,7 @@ function AccountsPage() {
     <section className="rounded-3xl border border-border bg-card p-6 shadow-soft">
       <h1 className="text-2xl font-extrabold">Account management</h1>
       <p className="mt-1 text-sm text-muted-foreground">
-        Change an account's type, freeze it, or post an admin credit or debit. Account types and their limits are edited under Website → Pricing.
+        Change an account's type, freeze it, or post an admin credit or debit.
       </p>
       <div className="relative mt-4">
         <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
