@@ -9,11 +9,9 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Divider } from "@/components/site/AuthShell";
 import { HistoryNav } from "@/components/site/HistoryNav";
 import { Logo } from "@/components/site/Logo";
 import { RoutePending } from "@/components/site/RouteStates";
-import { SocialButtons } from "@/components/site/SocialButtons";
 import { useSessionUser } from "@/hooks/use-session";
 import { useT } from "@/hooks/use-prefs";
 import { supabase } from "@/integrations/supabase/client";
@@ -169,8 +167,6 @@ function SignupStep() {
           {busy ? "Creating…" : "Continue"}
         </Button>
       </form>
-      <Divider label="or" />
-      <SocialButtons returnPath="/open-account" />
       <p className="mt-5 text-center text-sm text-muted-foreground">
         Already started? <Link to="/auth" className="font-semibold text-primary hover:underline">Login</Link>
       </p>

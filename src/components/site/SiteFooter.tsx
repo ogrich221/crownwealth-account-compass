@@ -108,16 +108,6 @@ export function SiteFooter() {
           <div className="flex flex-col gap-3 text-xs text-navy-foreground/60 sm:flex-row sm:items-center sm:justify-between">
             <p>{t("© 2026 Crownwealth Bank. All rights reserved.")}</p>
             <ul className="flex flex-wrap gap-x-5 gap-y-2">
-              <li>
-                <Link to="/admin" className="hover:text-navy-foreground">
-                  {t("Admin access")}
-                </Link>
-              </li>
-              <li>
-                <Link to="/admin-signup" className="hover:text-navy-foreground">
-                  {t("Administrator sign-up")}
-                </Link>
-              </li>
               {LEGAL.map((l) => (
                 <li key={l.hash}>
                   <Link to="/legal" hash={l.hash} className="hover:text-navy-foreground">

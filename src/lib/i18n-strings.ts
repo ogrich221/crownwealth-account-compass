@@ -9,7 +9,6 @@ export const UI_STRINGS: string[] = [
   "Accounts",
   "Active personal, premium, and elite account holders managing everyday spending, savings goals, and cross-border transfers.",
   "Add",
-  "Admin access",
   "Administrator sign-up",
   "After approval, use Admin access on the homepage to open the administrator dashboard.",
   "Already registered?",

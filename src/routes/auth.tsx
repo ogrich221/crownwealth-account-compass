@@ -4,8 +4,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { AuthShell, Divider } from "@/components/site/AuthShell";
-import { SocialButtons } from "@/components/site/SocialButtons";
+import { AuthShell } from "@/components/site/AuthShell";
 import { useSessionUser } from "@/hooks/use-session";
 import { useT } from "@/hooks/use-prefs";
 import { supabase } from "@/integrations/supabase/client";
@@ -84,8 +83,6 @@ function AuthPage() {
 
   return (
     <AuthShell title="Welcome back" subtitle="Sign in to your Crownwealth dashboard.">
-      <SocialButtons returnPath="/auth" />
-      <Divider label="or use your email" />
       <form onSubmit={submit} className="space-y-4">
         <div className="space-y-1.5">
           <Label htmlFor="email">Email address</Label>
