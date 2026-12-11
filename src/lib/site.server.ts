@@ -1,5 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
+import { getDailyNewsArticles } from "./daily-news";
 
 /** Publishable-key client for public, read-only website content. Call inside a handler only. */
 export function publicClient(accessToken?: string) {
@@ -47,6 +48,13 @@ export async function loadSiteData(accessToken?: string) {
   if (failed?.error) console.error("site data", failed.error.message);
   const text: Record<string, string> = {};
   for (const row of content.data ?? []) text[row.key] = row.value;
+  const dailyArticles = getDailyNewsArticles(new Date(), 6);
+  const dbArticles = articles.data ?? [];
+  const mergedArticles = dailyArticles.map((d) => {
+    const match = dbArticles.find((a) => a.title === d.title);
+    return match ? { ...match, created_at: d.created_at } : d;
+  });
+
   return {
     text,
     stats: stats.data ?? [],
@@ -55,6 +63,13 @@ export async function loadSiteData(accessToken?: string) {
     features: features.data ?? [],
     faqs: faqs.data ?? [],
     bills: bills.data ?? [],
-    articles: articles.data ?? [],
+    articles: mergedArticles.map(({ id, title, category, excerpt, image_url, created_at }) => ({
+      id,
+      title,
+      category,
+      excerpt,
+      image_url,
+      created_at,
+    })),
   };
 }

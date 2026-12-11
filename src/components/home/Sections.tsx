@@ -404,7 +404,7 @@ export function News({ articles }: { articles: SiteData["articles"] }) {
   return (
     <section id="news" className="bg-background py-20">
       <div className="mx-auto max-w-6xl px-4">
-        <SectionHeading eyebrow={t("From the blog")} title={t("Money Tips and Product News.")} />
+        <SectionHeading eyebrow={t("Updated daily · From the blog")} title={t("Money Tips and Product News.")} />
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {articles.map((a, i) => (
             <article key={a.id} className="reveal flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-soft">

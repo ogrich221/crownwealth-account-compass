@@ -3,6 +3,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { getRequest } from "@tanstack/react-start/server";
 import { notFound } from "@tanstack/react-router";
 import { z } from "zod";
+import { findDailyArticleById } from "./daily-news";
 import { loadSiteData, publicClient } from "./site.server";
 
 export const getSiteData = createServerFn({ method: "GET" }).handler(async () => {
@@ -14,6 +15,8 @@ export const getSiteData = createServerFn({ method: "GET" }).handler(async () =>
 export const getArticle = createServerFn({ method: "GET" })
   .inputValidator((d) => z.object({ id: z.uuid() }).parse(d))
   .handler(async ({ data }) => {
+    const daily = findDailyArticleById(data.id);
+    if (daily) return daily;
     const { data: row } = await publicClient()
       .from("articles")
       .select("id, title, category, excerpt, body, image_url, created_at")
