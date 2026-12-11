@@ -58,46 +58,64 @@ Rules: keep the names "Crownwealth" and "Crownwealth Bank" unchanged. Keep place
   }
 }
 
-/**
- * Returns translations for the given English texts. Anything not translated yet is translated once,
- * saved, and reused for every later visitor; a text that fails to translate is shown in English.
- */
-export async function loadDictionary(lang: Lang, needed: string[]): Promise<Dictionary> {
-  if (lang === "en") return {};
-  const wanted = [...new Set(needed.map((s) => s.trim()).filter((s) => s.length > 0 && s.length <= MAX_SOURCE_LENGTH))];
+function wantedTexts(needed: string[]): string[] {
+  return [...new Set(needed.map((s) => s.trim()).filter((s) => s.length > 0 && s.length <= MAX_SOURCE_LENGTH))];
+}
+
+async function storedTranslations(lang: Lang): Promise<Map<string, string> | null> {
   const { data, error } = await supabaseAdmin.from("translations").select("source, text").eq("lang", lang).limit(5000);
   if (error) {
     console.error("translations", error.message);
-    return {};
+    return null;
   }
-  const known = new Map(data.map((row) => [row.source, row.text]));
-  const missing = wanted.filter((s) => !known.has(s));
+  return new Map(data.map((row) => [row.source, row.text]));
+}
 
-  if (missing.length > 0) {
-    const chunks: string[][] = [];
-    for (let i = 0; i < missing.length; i += CHUNK) chunks.push(missing.slice(i, i + CHUNK));
-    const language = languageFor(lang).english;
-    const results = await Promise.all(chunks.map((chunk) => translateChunk(language, chunk)));
-    const rows: { lang: string; source: string; text: string }[] = [];
-    results.forEach((translated, c) => {
-      if (!translated) return;
-      (chunks[c] ?? []).forEach((source, i) => {
-        const text = translated[i];
-        if (!text) return;
-        known.set(source, text);
-        rows.push({ lang, source, text });
-      });
-    });
-    if (rows.length > 0) {
-      const saved = await supabaseAdmin.from("translations").upsert(rows, { onConflict: "lang,source_hash", ignoreDuplicates: true });
-      if (saved.error) console.error("translations save", saved.error.message);
-    }
-  }
-
+/**
+ * Returns the saved translations for the given English texts. It never calls the paid translation
+ * service, so any visitor may trigger it; a text with no saved translation is shown in English.
+ */
+export async function readDictionary(lang: Lang, needed: string[]): Promise<Dictionary> {
+  if (lang === "en") return {};
+  const known = await storedTranslations(lang);
+  if (!known) return {};
   const dict: Dictionary = {};
-  for (const source of wanted) {
+  for (const source of wantedTexts(needed)) {
     const text = known.get(source);
     if (text) dict[source] = text;
   }
   return dict;
+}
+
+/**
+ * Translates the texts that have no saved translation yet, once, and saves them for every later
+ * visitor. This is the only path to the paid translation service: callers must require sign-in.
+ * Returns how many translations were added.
+ */
+export async function fillTranslations(lang: Lang, needed: string[]): Promise<number> {
+  if (lang === "en") return 0;
+  const known = await storedTranslations(lang);
+  if (!known) return 0;
+  const missing = wantedTexts(needed).filter((s) => !known.has(s));
+  if (missing.length === 0) return 0;
+
+  const chunks: string[][] = [];
+  for (let i = 0; i < missing.length; i += CHUNK) chunks.push(missing.slice(i, i + CHUNK));
+  const language = languageFor(lang).english;
+  const results = await Promise.all(chunks.map((chunk) => translateChunk(language, chunk)));
+  const rows: { lang: string; source: string; text: string }[] = [];
+  results.forEach((translated, c) => {
+    if (!translated) return;
+    (chunks[c] ?? []).forEach((source, i) => {
+      const text = translated[i];
+      if (text) rows.push({ lang, source, text });
+    });
+  });
+  if (rows.length === 0) return 0;
+  const saved = await supabaseAdmin.from("translations").upsert(rows, { onConflict: "lang,source_hash", ignoreDuplicates: true });
+  if (saved.error) {
+    console.error("translations save", saved.error.message);
+    return 0;
+  }
+  return rows.length;
 }

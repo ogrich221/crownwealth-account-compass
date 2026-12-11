@@ -658,6 +658,11 @@ export type Database = {
         }
         Returns: boolean
       }
+      is_active_customer: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_suspended_customer: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       request_transaction: {
         Args: {
           _amount_cents: number

@@ -85,6 +85,13 @@
       "when": 1796914852475,
       "tag": "0011_harden_pricing_plan_limits_against_admin_self_elevation",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1796968905752,
+      "tag": "0012_hide_customer_records_when_approval_is_withdrawn",
+      "breakpoints": true
     }
   ]
 }

@@ -1,5 +1,5 @@
 import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
-import { createFileRoute, Link, Outlet, redirect } from "@tanstack/react-router";
+import { createFileRoute, Link, Outlet, redirect, useRouterState } from "@tanstack/react-router";
 import {
   CreditCard, Home, LifeBuoy, LineChart, ListOrdered, LogOut, PiggyBank, Settings, type LucideIcon,
 } from "lucide-react";
@@ -42,6 +42,8 @@ const STATUS_COPY: Record<string, { title: string; text: string }> = {
   suspended: { title: "Account suspended", text: "Your account is suspended. Please send us a support request." },
 };
 
+const OPEN_WHEN_BLOCKED = ["/dashboard/support", "/dashboard/settings"];
+
 function DashboardLayout() {
   const queryClient = useQueryClient();
   const { data: profile, isFetching } = useSuspenseQuery(profileQuery);
@@ -49,6 +51,9 @@ function DashboardLayout() {
   const status = profile?.status ?? "incomplete";
   const waitingApproval = status === "pending" || status === "incomplete";
   const blocked = STATUS_COPY[status];
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  // Banking records are hidden once approval is withdrawn; only support and profile stay open.
+  const hidden = blocked !== undefined && !OPEN_WHEN_BLOCKED.some((path) => pathname.startsWith(path));
 
   if (waitingApproval) {
     return (
@@ -106,7 +111,14 @@ function DashboardLayout() {
               <strong>{blocked.title}.</strong> {blocked.text}
             </p>
           ) : null}
-          <Outlet />
+          {hidden ? (
+            <p className="rounded-3xl border border-border bg-card p-8 text-center text-sm text-muted-foreground shadow-soft">
+              Your banking details are not available right now.{" "}
+              <Link to="/dashboard/support" className="font-semibold text-primary underline">Contact support</Link>
+            </p>
+          ) : (
+            <Outlet />
+          )}
         </main>
       </div>
 
