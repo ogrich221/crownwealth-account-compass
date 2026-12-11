@@ -15,6 +15,7 @@ import { iconFor } from "@/lib/icons";
 import { formatMoney } from "@/lib/money";
 import type { SiteData } from "@/lib/site.functions";
 import { cn } from "@/lib/utils";
+import { CONTACT_EMAIL, CONTACT_MAILTO } from "@/lib/contact";
 
 const STAT_DEFAULTS: Record<string, { label?: string; value: string; note: string }> = {
   Customers: {
@@ -445,6 +446,9 @@ export function Faq({ faqs }: { faqs: SiteData["faqs"] }) {
           <p className="mt-3 text-base leading-relaxed text-muted-foreground">
             {t("Can't find what you need? Our assistant and support team are a tap away.")}
           </p>
+          <a href={CONTACT_MAILTO} className="mt-3 inline-block break-all text-sm font-semibold text-primary hover:underline">
+            {CONTACT_EMAIL}
+          </a>
           <div className="mt-6 flex flex-wrap gap-3">
             <Button asChild className="h-11 rounded-full bg-brand px-6 shadow-elegant">
               <Link to="/dashboard/support">{t("Contact Support")}</Link>

@@ -7,7 +7,8 @@
 - [x] Single administrator: verified Crownwealthcreditunion@hotmail.com assigned; no other administrator roles exist
 - [ ] Real identity checks, payments, bill pay, card issuing, trading, gold/silver/stock prices: wait on licensed partners / data providers
 - [ ] App store links: wait on published apps
-- [ ] Verified statistics, legal documents, social profile links, contact details: wait on the owner
+- [x] Official contact email throughout the site: contactsupport@crownwealthbank.online
+- [ ] Verified statistics, legal documents, social profile links, other contact details: wait on the owner
 - [ ] Voice calls with the assistant, two-step sign-in, installable app (PWA): not built yet
 
 ## Homepage update (Dec 9)

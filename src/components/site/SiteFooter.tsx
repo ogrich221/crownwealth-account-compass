@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Facebook, Instagram, Linkedin, Twitter, Youtube } from "lucide-react";
 import { useT } from "@/hooks/use-prefs";
 import { msg } from "@/lib/i18n";
+import { CONTACT_EMAIL, CONTACT_MAILTO } from "@/lib/contact";
 import { Logo } from "./Logo";
 
 const COLUMNS: { title: string; links: { label: string; hash: string }[] }[] = [
@@ -72,6 +73,9 @@ export function SiteFooter() {
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-navy-foreground/70">
               {t("Premium international digital banking. Banking that moves as fast as you do.")}
             </p>
+            <a href={CONTACT_MAILTO} className="mt-4 block break-all text-sm text-navy-foreground/80 hover:text-navy-foreground hover:underline">
+              {CONTACT_EMAIL}
+            </a>
             <ul className="mt-5 flex gap-2" aria-label={t("Social media (profiles coming soon)")}>
               {SOCIAL.map(({ label, Icon }) => (
                 <li
@@ -94,9 +98,13 @@ export function SiteFooter() {
                 <ul className="mt-4 space-y-2.5">
                   {col.links.map((l) => (
                     <li key={l.label}>
-                      <Link to="/" hash={l.hash} className={FOOTER_LINK}>
-                        {t(l.label)}
-                      </Link>
+                      {l.label === "Contact" || l.label === "Support" ? (
+                        <a href={CONTACT_MAILTO} className={FOOTER_LINK}>{t(l.label)}</a>
+                      ) : (
+                        <Link to="/" hash={l.hash} className={FOOTER_LINK}>
+                          {t(l.label)}
+                        </Link>
+                      )}
                     </li>
                   ))}
                 </ul>

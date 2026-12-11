@@ -10,6 +10,7 @@ import { StatusBadge } from "@/components/bank/StatusBadge";
 import { RouteError, RouteNotFound, RoutePending } from "@/components/site/RouteStates";
 import { supabase } from "@/integrations/supabase/client";
 import { currentUserId, errorText, shortDate, supportQuery } from "@/lib/bank";
+import { CONTACT_EMAIL, CONTACT_MAILTO } from "@/lib/contact";
 
 export const Route = createFileRoute("/_authenticated/dashboard/support")({
   staticData: { sitemap: false },
@@ -48,6 +49,9 @@ function SupportPage() {
       <section className="rounded-3xl border border-border bg-card p-6 shadow-soft">
         <h1 className="text-2xl font-extrabold">Customer Support</h1>
         <p className="mt-1 text-sm text-muted-foreground">Send us a request and our team will reply here. Never include your PIN or password.</p>
+        <a href={CONTACT_MAILTO} className="mt-3 inline-block break-all text-sm font-semibold text-primary hover:underline">
+          {CONTACT_EMAIL}
+        </a>
         <form className="mt-5 space-y-4" onSubmit={(e) => { e.preventDefault(); send.mutate(); }}>
           <div className="space-y-1.5">
             <Label htmlFor="subject">Subject</Label>
