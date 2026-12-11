@@ -52,6 +52,7 @@
 - [x] Assistant answers signed-in users only; visitors see a sign-in prompt (checked as a visitor and as a temporary test user)
 
 ## Security fixes (Dec 11)
+- [x] Restrict withdrawn applicants' support history while retaining suspended access; block transfer approvals paying the reviewer; both verified with rolled-back database tests
 - [x] Customers whose approval is withdrawn can no longer read their accounts, transactions, savings goals, card requests or (when suspended) support history (checked with a rolled-back simulation)
 - [x] Visitors only receive saved translations; new wording is translated only for signed-in users (covered by tests)
 

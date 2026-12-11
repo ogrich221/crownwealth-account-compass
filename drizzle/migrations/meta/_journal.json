@@ -113,6 +113,20 @@
       "when": 1797001655997,
       "tag": "0015_international_wire_transfers",
       "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1797010069077,
+      "tag": "0016_protect_support_history_and_transfer_recipient_review",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1797010133064,
+      "tag": "0017_verify_support_and_transfer_review_security",
+      "breakpoints": true
     }
   ]
 }
