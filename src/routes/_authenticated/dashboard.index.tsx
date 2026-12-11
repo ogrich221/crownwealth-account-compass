@@ -3,7 +3,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import {
-  ArrowDownToLine, ArrowUpFromLine, CreditCard, Eye, EyeOff, Globe, Receipt, Send, type LucideIcon,
+  ArrowDownToLine, CreditCard, Eye, EyeOff, Globe, Receipt, Send, type LucideIcon,
 } from "lucide-react";
 import { toast } from "sonner";
 import { StatusBadge } from "@/components/bank/StatusBadge";
@@ -58,7 +58,6 @@ function Overview() {
   const firstName = profile?.full_name?.split(" ")[0] ?? "there";
   const actions: { label: string; Icon: LucideIcon; kind?: TxKind; to?: "/dashboard/cards"; bills?: boolean }[] = [
     { label: "Deposit", Icon: ArrowDownToLine, kind: "deposit" },
-    { label: "Withdraw", Icon: ArrowUpFromLine, kind: "withdrawal" },
     { label: "Transfer", Icon: Send, kind: "transfer" },
     { label: "Wire", Icon: Globe, kind: "wire" },
     { label: "Pay Bills", Icon: Receipt, bills: true },
@@ -105,7 +104,7 @@ function Overview() {
         </div>
       </section>
 
-      <section aria-label="Quick actions" className="grid grid-cols-3 gap-3 sm:grid-cols-6">
+      <section aria-label="Quick actions" className="grid grid-cols-3 gap-3 sm:grid-cols-5">
         {actions.map(({ label, Icon, kind, to, bills }) =>
           to ? (
             <Link key={label} to={to} className={tile}>
@@ -120,7 +119,7 @@ function Overview() {
               onClick={() => {
                 if (kind && suspended) toast.error("Your account is suspended, so you cannot send or receive money.");
                 else if (kind) setDialog(kind);
-                else if (bills) toast.info("Bill payments open once a licensed payment provider is connected.");
+                else if (bills) toast.info("Hold on for confirmation.");
               }}
             >
               <span className={tileIcon}><Icon className="size-5" aria-hidden="true" /></span>
