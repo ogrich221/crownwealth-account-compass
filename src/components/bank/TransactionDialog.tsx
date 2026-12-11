@@ -110,7 +110,7 @@ function TransactionForm({ kind, onDone }: { kind: LocalKind; onDone: () => void
 export function TransactionDialog({ kind, onClose }: { kind: TxKind | null; onClose: () => void }) {
   return (
     <Dialog open={kind !== null} onOpenChange={(v) => !v && onClose()}>
-      <DialogContent className={kind === "wire" ? "max-h-[90vh] overflow-y-auto rounded-3xl sm:max-w-xl" : "rounded-3xl sm:max-w-md"}>
+      <DialogContent className={kind === "wire" ? "rounded-3xl sm:max-w-xl" : "rounded-3xl sm:max-w-md"}>
         {kind === "wire" ? (
           <>
             <DialogHeader>

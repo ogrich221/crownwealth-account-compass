@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Check public and customer pages at 320, 390, 768 and 1280px; fix short-screen dialogs; check administrator layouts with simulated read-only data
 - [x] Shared show/hide eyes on password fields and forgotten-password links from registration; phone and desktop public flows checked with simulated recovery responses
 - [x] Homepage with all 15 sections
 - [x] Sign-in, four-step account opening, password reset
