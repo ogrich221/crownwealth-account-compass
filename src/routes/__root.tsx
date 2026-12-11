@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Toaster } from "@/components/ui/sonner";
+import { LiveChat } from "@/components/site/LiveChat";
 import { PrefsProvider } from "@/hooks/use-prefs";
 import { supabase } from "@/integrations/supabase/client";
 import { loadHistoryMax, recordHistory } from "@/lib/history-nav";
@@ -169,6 +170,7 @@ function RootComponent() {
         <Outlet />
       </PrefsProvider>
       <Toaster richColors position="top-center" />
+      <LiveChat />
     </QueryClientProvider>
   );
 }
