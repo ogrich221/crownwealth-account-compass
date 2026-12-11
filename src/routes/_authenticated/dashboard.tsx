@@ -39,7 +39,7 @@ const STATUS_COPY: Record<string, { title: string; text: string }> = {
   incomplete: { title: "Finish opening your account", text: "A few steps are left before our team can review your application." },
   pending: { title: "Application under review", text: "Our team is reviewing your application. Your dashboard unlocks as soon as it is approved." },
   rejected: { title: "Application not approved", text: "We weren't able to approve your application. Send us a support request if you'd like to know more." },
-  suspended: { title: "Account suspended", text: "Your account is suspended. Please send us a support request." },
+  suspended: { title: "Account suspended", text: "You can still view your banking details, but you cannot send or receive money. Please send us a support request." },
 };
 
 const OPEN_WHEN_BLOCKED = ["/dashboard/support", "/dashboard/settings"];
@@ -52,8 +52,8 @@ function DashboardLayout() {
   const waitingApproval = status === "pending" || status === "incomplete";
   const blocked = STATUS_COPY[status];
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  // Banking records are hidden once approval is withdrawn; only support and profile stay open.
-  const hidden = blocked !== undefined && !OPEN_WHEN_BLOCKED.some((path) => pathname.startsWith(path));
+  // A rejected customer sees no banking records; a suspended one can view them but not move money.
+  const hidden = status === "rejected" && !OPEN_WHEN_BLOCKED.some((path) => pathname.startsWith(path));
 
   if (waitingApproval) {
     return (

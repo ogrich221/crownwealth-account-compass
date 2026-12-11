@@ -50,6 +50,7 @@ function Overview() {
     return <p className="rounded-3xl border border-border bg-card p-8 text-center text-sm text-muted-foreground shadow-soft">Your account is being set up.</p>;
   }
 
+  const suspended = profile?.status === "suspended";
   const chart = monthly(txs);
   const thisMonth = chart.at(-1);
   const firstName = profile?.full_name?.split(" ")[0] ?? "there";
@@ -103,7 +104,8 @@ function Overview() {
               type="button"
               className={tile}
               onClick={() => {
-                if (kind) setDialog(kind);
+                if (kind && suspended) toast.error("Your account is suspended, so you cannot send or receive money.");
+                else if (kind) setDialog(kind);
                 else if (bills) toast.info("Bill payments open once a licensed payment provider is connected.");
               }}
             >

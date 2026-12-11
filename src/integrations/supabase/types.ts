@@ -651,6 +651,7 @@ export type Database = {
         Args: { _status: string; _user_id: string }
         Returns: undefined
       }
+      can_view_banking: { Args: Record<PropertyKey, never>; Returns: boolean }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -659,10 +660,6 @@ export type Database = {
         Returns: boolean
       }
       is_active_customer: { Args: Record<PropertyKey, never>; Returns: boolean }
-      is_suspended_customer: {
-        Args: Record<PropertyKey, never>
-        Returns: boolean
-      }
       request_transaction: {
         Args: {
           _amount_cents: number
