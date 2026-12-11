@@ -1,11 +1,12 @@
 import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, Outlet, redirect, useRouterState } from "@tanstack/react-router";
 import {
-  CreditCard, Home, LifeBuoy, LineChart, ListOrdered, LogOut, PiggyBank, Settings, type LucideIcon,
+  CreditCard, Home, LifeBuoy, ListOrdered, LogOut, PiggyBank, Settings, type LucideIcon,
 } from "lucide-react";
 import { ApprovalPendingCard } from "@/components/bank/ApprovalPendingCard";
 import { Button } from "@/components/ui/button";
 import { HistoryNav } from "@/components/site/HistoryNav";
+import { ProfilePicture } from "@/components/bank/ProfilePicture";
 import { Logo } from "@/components/site/Logo";
 import { RouteError, RouteNotFound, RoutePending } from "@/components/site/RouteStates";
 import { useSignOut } from "@/hooks/use-session";
@@ -29,7 +30,6 @@ const NAV: { to: string; label: string; short: string; Icon: LucideIcon }[] = [
   { to: "/dashboard", label: "Overview", short: "Home", Icon: Home },
   { to: "/dashboard/transactions", label: "Transaction History", short: "Activity", Icon: ListOrdered },
   { to: "/dashboard/savings", label: "Savings Goals", short: "Goals", Icon: PiggyBank },
-  { to: "/dashboard/invest", label: "Investment Portfolio", short: "Invest", Icon: LineChart },
   { to: "/dashboard/cards", label: "Card Management", short: "Cards", Icon: CreditCard },
   { to: "/dashboard/settings", label: "Profile & Security", short: "Settings", Icon: Settings },
   { to: "/dashboard/support", label: "Customer Support", short: "Support", Icon: LifeBuoy },
@@ -81,6 +81,9 @@ function DashboardLayout() {
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4">
           <Link to="/" aria-label="Crownwealth Bank home"><Logo /></Link>
           <div className="flex items-center gap-2">
+            <Link to="/dashboard/settings" aria-label="Profile settings" className="rounded-full">
+              <ProfilePicture path={profile?.avatar_path} name={profile?.full_name} className="size-9" />
+            </Link>
             <Button variant="ghost" size="sm" className="rounded-full" onClick={signOut}>
               <LogOut /> <span className="hidden sm:inline">Sign out</span>
             </Button>
@@ -123,7 +126,7 @@ function DashboardLayout() {
       </div>
 
       <nav aria-label="Dashboard" className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background/95 backdrop-blur-md lg:hidden">
-        <ul className="mx-auto grid max-w-lg grid-cols-7">
+        <ul className="mx-auto grid max-w-lg grid-cols-6">
           {NAV.map(({ to, short, Icon }) => (
             <li key={to}>
               <Link

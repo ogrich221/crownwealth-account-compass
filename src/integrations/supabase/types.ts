@@ -321,6 +321,7 @@ export type Database = {
       profiles: {
         Row: {
           address: string | null
+          avatar_path: string | null
           country: string | null
           created_at: string
           date_of_birth: string | null
@@ -335,6 +336,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           address?: string | null
+          avatar_path?: string | null
           country?: string | null
           created_at?: string
           date_of_birth?: string | null
@@ -348,6 +350,7 @@ export type Database = {
         }
         Update: {
           address?: string | null
+          avatar_path?: string | null
           country?: string | null
           created_at?: string
           date_of_birth?: string | null

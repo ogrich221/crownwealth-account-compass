@@ -28,7 +28,6 @@ import { Route as AuthenticatedAdminSystemRouteImport } from './routes/_authenti
 import { Route as AuthenticatedAdminTransactionsRouteImport } from './routes/_authenticated/admin.transactions'
 import { Route as AuthenticatedDashboardIndexRouteImport } from './routes/_authenticated/dashboard.index'
 import { Route as AuthenticatedDashboardCardsRouteImport } from './routes/_authenticated/dashboard.cards'
-import { Route as AuthenticatedDashboardInvestRouteImport } from './routes/_authenticated/dashboard.invest'
 import { Route as AuthenticatedDashboardSavingsRouteImport } from './routes/_authenticated/dashboard.savings'
 import { Route as AuthenticatedDashboardSettingsRouteImport } from './routes/_authenticated/dashboard.settings'
 import { Route as AuthenticatedDashboardSupportRouteImport } from './routes/_authenticated/dashboard.support'
@@ -135,12 +134,6 @@ const AuthenticatedDashboardCardsRoute =
     path: '/cards',
     getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
-const AuthenticatedDashboardInvestRoute =
-  AuthenticatedDashboardInvestRouteImport.update({
-    id: '/invest',
-    path: '/invest',
-    getParentRoute: () => AuthenticatedDashboardRoute,
-  } as any)
 const AuthenticatedDashboardSavingsRoute =
   AuthenticatedDashboardSavingsRouteImport.update({
     id: '/savings',
@@ -183,7 +176,6 @@ export interface FileRoutesByFullPath {
   '/admin/system': typeof AuthenticatedAdminSystemRoute
   '/admin/transactions': typeof AuthenticatedAdminTransactionsRoute
   '/dashboard/cards': typeof AuthenticatedDashboardCardsRoute
-  '/dashboard/invest': typeof AuthenticatedDashboardInvestRoute
   '/dashboard/savings': typeof AuthenticatedDashboardSavingsRoute
   '/dashboard/settings': typeof AuthenticatedDashboardSettingsRoute
   '/dashboard/support': typeof AuthenticatedDashboardSupportRoute
@@ -206,7 +198,6 @@ export interface FileRoutesByTo {
   '/admin/system': typeof AuthenticatedAdminSystemRoute
   '/admin/transactions': typeof AuthenticatedAdminTransactionsRoute
   '/dashboard/cards': typeof AuthenticatedDashboardCardsRoute
-  '/dashboard/invest': typeof AuthenticatedDashboardInvestRoute
   '/dashboard/savings': typeof AuthenticatedDashboardSavingsRoute
   '/dashboard/settings': typeof AuthenticatedDashboardSettingsRoute
   '/dashboard/support': typeof AuthenticatedDashboardSupportRoute
@@ -233,7 +224,6 @@ export interface FileRoutesById {
   '/_authenticated/admin/system': typeof AuthenticatedAdminSystemRoute
   '/_authenticated/admin/transactions': typeof AuthenticatedAdminTransactionsRoute
   '/_authenticated/dashboard/cards': typeof AuthenticatedDashboardCardsRoute
-  '/_authenticated/dashboard/invest': typeof AuthenticatedDashboardInvestRoute
   '/_authenticated/dashboard/savings': typeof AuthenticatedDashboardSavingsRoute
   '/_authenticated/dashboard/settings': typeof AuthenticatedDashboardSettingsRoute
   '/_authenticated/dashboard/support': typeof AuthenticatedDashboardSupportRoute
@@ -260,7 +250,6 @@ export interface FileRouteTypes {
     | '/admin/system'
     | '/admin/transactions'
     | '/dashboard/cards'
-    | '/dashboard/invest'
     | '/dashboard/savings'
     | '/dashboard/settings'
     | '/dashboard/support'
@@ -283,7 +272,6 @@ export interface FileRouteTypes {
     | '/admin/system'
     | '/admin/transactions'
     | '/dashboard/cards'
-    | '/dashboard/invest'
     | '/dashboard/savings'
     | '/dashboard/settings'
     | '/dashboard/support'
@@ -309,7 +297,6 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/system'
     | '/_authenticated/admin/transactions'
     | '/_authenticated/dashboard/cards'
-    | '/_authenticated/dashboard/invest'
     | '/_authenticated/dashboard/savings'
     | '/_authenticated/dashboard/settings'
     | '/_authenticated/dashboard/support'
@@ -465,13 +452,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardCardsRouteImport
       parentRoute: typeof AuthenticatedDashboardRoute
     }
-    '/_authenticated/dashboard/invest': {
-      id: '/_authenticated/dashboard/invest'
-      path: '/invest'
-      fullPath: '/dashboard/invest'
-      preLoaderRoute: typeof AuthenticatedDashboardInvestRouteImport
-      parentRoute: typeof AuthenticatedDashboardRoute
-    }
     '/_authenticated/dashboard/savings': {
       id: '/_authenticated/dashboard/savings'
       path: '/savings'
@@ -526,7 +506,6 @@ const AuthenticatedAdminRouteWithChildren =
 
 interface AuthenticatedDashboardRouteChildren {
   AuthenticatedDashboardCardsRoute: typeof AuthenticatedDashboardCardsRoute
-  AuthenticatedDashboardInvestRoute: typeof AuthenticatedDashboardInvestRoute
   AuthenticatedDashboardSavingsRoute: typeof AuthenticatedDashboardSavingsRoute
   AuthenticatedDashboardSettingsRoute: typeof AuthenticatedDashboardSettingsRoute
   AuthenticatedDashboardSupportRoute: typeof AuthenticatedDashboardSupportRoute
@@ -537,7 +516,6 @@ interface AuthenticatedDashboardRouteChildren {
 const AuthenticatedDashboardRouteChildren: AuthenticatedDashboardRouteChildren =
   {
     AuthenticatedDashboardCardsRoute: AuthenticatedDashboardCardsRoute,
-    AuthenticatedDashboardInvestRoute: AuthenticatedDashboardInvestRoute,
     AuthenticatedDashboardSavingsRoute: AuthenticatedDashboardSavingsRoute,
     AuthenticatedDashboardSettingsRoute: AuthenticatedDashboardSettingsRoute,
     AuthenticatedDashboardSupportRoute: AuthenticatedDashboardSupportRoute,

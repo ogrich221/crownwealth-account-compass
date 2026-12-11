@@ -37,3 +37,22 @@ describe("available balance", () => {
     expect(availableCents(10000, txs)).toBe(5000);
   });
 });
+
+describe("balance display", () => {
+  it("stays masked until the customer reveals it", async () => {
+    const { balanceText } = await import("@/lib/money");
+    expect(balanceText(123456, false)).not.toContain("1,234.56");
+    expect(balanceText(123456, false)).toContain("••••");
+    expect(balanceText(123456, true)).toBe("$1,234.56");
+  });
+});
+
+describe("profile picture files", () => {
+  it("accepts small images and refuses other files or large ones", async () => {
+    const { avatarFileError, AVATAR_MAX_BYTES } = await import("@/lib/avatar");
+    expect(avatarFileError({ type: "image/png", size: 1000 })).toBeNull();
+    expect(avatarFileError({ type: "application/pdf", size: 1000 })).not.toBeNull();
+    expect(avatarFileError({ type: "image/svg+xml", size: 1000 })).not.toBeNull();
+    expect(avatarFileError({ type: "image/jpeg", size: AVATAR_MAX_BYTES + 1 })).not.toBeNull();
+  });
+});

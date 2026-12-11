@@ -38,3 +38,8 @@ export function availableCents(balanceCents: number, txs: TxLike[]): number {
 export function isMoneyIn(kind: string): boolean {
   return kind === "deposit" || kind === "transfer_in";
 }
+
+/** The balance as shown on screen: dots until the customer chooses to reveal it. */
+export function balanceText(cents: number, revealed: boolean): string {
+  return revealed ? formatMoney(cents) : "$ ••••••";
+}

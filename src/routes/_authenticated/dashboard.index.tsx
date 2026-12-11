@@ -3,7 +3,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import {
-  ArrowDownToLine, ArrowUpFromLine, CreditCard, Receipt, Send, TrendingDown, TrendingUp, type LucideIcon,
+  ArrowDownToLine, ArrowUpFromLine, CreditCard, Eye, EyeOff, Receipt, Send, type LucideIcon,
 } from "lucide-react";
 import { toast } from "sonner";
 import { StatusBadge } from "@/components/bank/StatusBadge";
@@ -11,7 +11,7 @@ import { TransactionDialog, type TxKind } from "@/components/bank/TransactionDia
 import { TxList } from "@/components/bank/TxList";
 import { RouteError, RouteNotFound, RoutePending } from "@/components/site/RouteStates";
 import { accountQuery, profileQuery, transactionsQuery } from "@/lib/bank";
-import { availableCents, formatMoney, isMoneyIn } from "@/lib/money";
+import { availableCents, balanceText, formatMoney, isMoneyIn } from "@/lib/money";
 
 export const Route = createFileRoute("/_authenticated/dashboard/")({
   staticData: { sitemap: false },
@@ -45,6 +45,8 @@ function Overview() {
   const { data: account } = useSuspenseQuery(accountQuery);
   const { data: txs } = useSuspenseQuery(transactionsQuery);
   const [dialog, setDialog] = useState<TxKind | null>(null);
+  // The balance starts hidden on every visit and shows only after the customer asks for it.
+  const [showBalance, setShowBalance] = useState(false);
 
   if (!account) {
     return <p className="rounded-3xl border border-border bg-card p-8 text-center text-sm text-muted-foreground shadow-soft">Your account is being set up.</p>;
@@ -54,13 +56,11 @@ function Overview() {
   const chart = monthly(txs);
   const thisMonth = chart.at(-1);
   const firstName = profile?.full_name?.split(" ")[0] ?? "there";
-  const actions: { label: string; Icon: LucideIcon; kind?: TxKind; to?: "/dashboard/invest" | "/dashboard/cards"; bills?: boolean }[] = [
+  const actions: { label: string; Icon: LucideIcon; kind?: TxKind; to?: "/dashboard/cards"; bills?: boolean }[] = [
     { label: "Deposit", Icon: ArrowDownToLine, kind: "deposit" },
     { label: "Withdraw", Icon: ArrowUpFromLine, kind: "withdrawal" },
     { label: "Transfer", Icon: Send, kind: "transfer" },
     { label: "Pay Bills", Icon: Receipt, bills: true },
-    { label: "Buy", Icon: TrendingUp, to: "/dashboard/invest" },
-    { label: "Sell", Icon: TrendingDown, to: "/dashboard/invest" },
     { label: "Cards", Icon: CreditCard, to: "/dashboard/cards" },
   ];
   const tile = "flex flex-col items-center gap-2 rounded-2xl border border-border bg-card px-2 py-4 text-xs font-semibold text-foreground shadow-soft transition-all hover:-translate-y-0.5 hover:border-primary";
@@ -74,9 +74,22 @@ function Overview() {
         <div className="grid gap-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
           <div className="min-w-0">
             <p className="text-xs uppercase tracking-widest opacity-80">Total account balance</p>
-            <p className="mt-1 font-display text-4xl font-extrabold sm:text-5xl">{formatMoney(account.balance_cents)}</p>
+            <div className="mt-1 flex items-center gap-3">
+              <p className="min-w-0 truncate font-display text-4xl font-extrabold sm:text-5xl" aria-live="polite">
+                {balanceText(account.balance_cents, showBalance)}
+              </p>
+              <button
+                type="button"
+                aria-pressed={showBalance}
+                aria-label={showBalance ? "Hide balance" : "Show balance"}
+                onClick={() => setShowBalance((shown) => !shown)}
+                className="grid size-10 shrink-0 place-items-center rounded-full bg-primary-foreground/15 transition-colors hover:bg-primary-foreground/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground"
+              >
+                {showBalance ? <EyeOff className="size-5" aria-hidden="true" /> : <Eye className="size-5" aria-hidden="true" />}
+              </button>
+            </div>
             <p className="mt-2 text-sm opacity-90">
-              Available balance: <strong>{formatMoney(availableCents(account.balance_cents, txs))}</strong>
+              Available balance: <strong>{balanceText(availableCents(account.balance_cents, txs), showBalance)}</strong>
             </p>
           </div>
           <dl className="grid grid-cols-2 gap-x-6 gap-y-1 text-sm sm:text-right">
@@ -91,7 +104,7 @@ function Overview() {
         </div>
       </section>
 
-      <section aria-label="Quick actions" className="grid grid-cols-4 gap-3 sm:grid-cols-7">
+      <section aria-label="Quick actions" className="grid grid-cols-3 gap-3 sm:grid-cols-5">
         {actions.map(({ label, Icon, kind, to, bills }) =>
           to ? (
             <Link key={label} to={to} className={tile}>

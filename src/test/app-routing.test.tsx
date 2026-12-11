@@ -14,7 +14,6 @@ const EXPECTED_ROUTES = [
   "/dashboard",
   "/dashboard/transactions",
   "/dashboard/savings",
-  "/dashboard/invest",
   "/dashboard/cards",
   "/dashboard/settings",
   "/dashboard/support",

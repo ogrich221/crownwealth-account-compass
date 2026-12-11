@@ -4,6 +4,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { showError } from "@/lib/notify";
 import { z } from "zod";
+import { ProfilePictureEditor } from "@/components/bank/ProfilePicture";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -64,6 +65,7 @@ function SettingsPage() {
       <section className={card}>
         <h1 className="text-2xl font-extrabold">Profile Settings</h1>
         <p className="mt-1 text-sm text-muted-foreground">Signed in as {profile?.email}</p>
+        {profile ? <ProfilePictureEditor userId={profile.id} path={profile.avatar_path} name={profile.full_name} /> : null}
         <form className="mt-5 grid gap-4 sm:grid-cols-2" onSubmit={(e) => { e.preventDefault(); saveProfile.mutate(); }}>
           {([["full_name", "Full legal name"], ["phone", "Phone number"], ["country", "Country of residence"], ["address", "Residential address"]] as const).map(([key, label]) => (
             <div key={key} className="space-y-1.5">

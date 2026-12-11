@@ -99,6 +99,13 @@
       "when": 1796969213816,
       "tag": "0013_suspended_customers_view_only",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1797001516616,
+      "tag": "0014_customer_profile_pictures",
+      "breakpoints": true
     }
   ]
 }
