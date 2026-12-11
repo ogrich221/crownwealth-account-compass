@@ -49,3 +49,10 @@
 ## Security fixes (Dec 10)
 - [x] Block balance adjustments on an administrator's own account (covered by tests)
 - [x] Assistant answers signed-in users only; visitors see a sign-in prompt (checked as a visitor and as a temporary test user)
+
+## Security fixes (Dec 11)
+- [x] Customers whose approval is withdrawn can no longer read their accounts, transactions, savings goals, card requests or (when suspended) support history (checked with a rolled-back simulation)
+- [x] Visitors only receive saved translations; new wording is translated only for signed-in users (covered by tests)
+
+## Suspended customers (Dec 11)
+- [x] Suspended customers can view banking details and support replies, but cannot start transactions or receive money (checked with a rolled-back simulation)

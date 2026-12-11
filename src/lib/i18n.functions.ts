@@ -3,7 +3,8 @@ import { createServerFn } from "@tanstack/react-start";
 import { getCookie, setCookie } from "@tanstack/react-start/server";
 import { z } from "zod";
 import { LANGUAGES, parsePrefs, type Dictionary, type Lang } from "./i18n";
-import { contentStrings, loadDictionary } from "./i18n.server";
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { contentStrings, fillTranslations, readDictionary } from "./i18n.server";
 import { UI_STRINGS } from "./i18n-strings";
 import { loadSiteData } from "./site.server";
 
@@ -24,16 +25,32 @@ export const setPrefs = createServerFn({ method: "POST" })
     return { ok: true };
   });
 
+// Open to every visitor, so it only reads saved translations and never calls the paid translation service.
 export const getDictionary = createServerFn({ method: "GET" })
   .inputValidator((d) => z.object({ lang: langSchema }).parse(d))
   .handler(async ({ data }): Promise<Dictionary> => {
     if (data.lang === "en") return {};
     try {
       const site = await loadSiteData();
-      return await loadDictionary(data.lang, [...UI_STRINGS, ...contentStrings(site)]);
+      return await readDictionary(data.lang, [...UI_STRINGS, ...contentStrings(site)]);
     } catch (error) {
       console.error("dictionary", error instanceof Error ? error.message : "unknown error");
       return {};
+    }
+  });
+
+// Signed-in users only: this is the one call that can reach the paid translation service.
+export const refreshTranslations = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d) => z.object({ lang: langSchema }).parse(d))
+  .handler(async ({ data }): Promise<{ added: number }> => {
+    if (data.lang === "en") return { added: 0 };
+    try {
+      const site = await loadSiteData();
+      return { added: await fillTranslations(data.lang, [...UI_STRINGS, ...contentStrings(site)]) };
+    } catch (error) {
+      console.error("refresh translations", error instanceof Error ? error.message : "unknown error");
+      return { added: 0 };
     }
   });
 

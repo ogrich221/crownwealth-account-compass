@@ -2,7 +2,8 @@ import { createContext, useCallback, useContext, useEffect, useMemo, type ReactN
 import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { DEFAULT_PREFS, languageFor, translate, type Dictionary, type Lang, type Prefs, type Theme } from "@/lib/i18n";
-import { dictionaryQuery, prefsQuery, setPrefs } from "@/lib/i18n.functions";
+import { useSessionUser } from "@/hooks/use-session";
+import { dictionaryQuery, prefsQuery, refreshTranslations, setPrefs } from "@/lib/i18n.functions";
 
 type Translate = (text: string, vars?: Record<string, string | number>) => string;
 
@@ -43,6 +44,21 @@ export function PrefsProvider({
     placeholderData: keepPreviousData,
   });
   const dict = dictionary.data;
+
+  // New wording is translated only for signed-in users, because each translation is a paid call.
+  const refresh = useServerFn(refreshTranslations);
+  const userId = useSessionUser()?.id;
+  useQuery({
+    queryKey: ["translations-refresh", prefs.lang, userId],
+    queryFn: async () => {
+      const result = await refresh({ data: { lang: prefs.lang } });
+      if (result.added > 0) await queryClient.invalidateQueries({ queryKey: ["dictionary", prefs.lang] });
+      return result;
+    },
+    enabled: userId !== undefined && prefs.lang !== "en",
+    staleTime: Infinity,
+    retry: false,
+  });
 
   useEffect(() => {
     const root = document.documentElement;
