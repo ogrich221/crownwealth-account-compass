@@ -3,7 +3,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import {
-  ArrowDownToLine, ArrowUpFromLine, CreditCard, Eye, EyeOff, Receipt, Send, type LucideIcon,
+  ArrowDownToLine, ArrowUpFromLine, CreditCard, Eye, EyeOff, Globe, Receipt, Send, type LucideIcon,
 } from "lucide-react";
 import { toast } from "sonner";
 import { StatusBadge } from "@/components/bank/StatusBadge";
@@ -60,6 +60,7 @@ function Overview() {
     { label: "Deposit", Icon: ArrowDownToLine, kind: "deposit" },
     { label: "Withdraw", Icon: ArrowUpFromLine, kind: "withdrawal" },
     { label: "Transfer", Icon: Send, kind: "transfer" },
+    { label: "Wire", Icon: Globe, kind: "wire" },
     { label: "Pay Bills", Icon: Receipt, bills: true },
     { label: "Cards", Icon: CreditCard, to: "/dashboard/cards" },
   ];
@@ -104,7 +105,7 @@ function Overview() {
         </div>
       </section>
 
-      <section aria-label="Quick actions" className="grid grid-cols-3 gap-3 sm:grid-cols-5">
+      <section aria-label="Quick actions" className="grid grid-cols-3 gap-3 sm:grid-cols-6">
         {actions.map(({ label, Icon, kind, to, bills }) =>
           to ? (
             <Link key={label} to={to} className={tile}>

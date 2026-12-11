@@ -503,6 +503,7 @@ export type Database = {
           reviewed_by: string | null
           status: string
           user_id: string
+          wire_details: Json | null
         }
         ComputedFields: never
         Insert: {
@@ -518,6 +519,7 @@ export type Database = {
           reviewed_by?: string | null
           status?: string
           user_id: string
+          wire_details?: Json | null
         }
         Update: {
           account_id?: string
@@ -532,6 +534,7 @@ export type Database = {
           reviewed_by?: string | null
           status?: string
           user_id?: string
+          wire_details?: Json | null
         }
         Relationships: [
           {
@@ -670,6 +673,20 @@ export type Database = {
           _description: string
           _kind: string
           _pin: string
+        }
+        Returns: Json
+      }
+      request_wire_transfer: {
+        Args: {
+          _account: string
+          _amount_cents: number
+          _bank_address: string
+          _bank_name: string
+          _country: string
+          _description: string
+          _pin: string
+          _recipient_name: string
+          _swift: string
         }
         Returns: Json
       }

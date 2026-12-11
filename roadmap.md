@@ -56,3 +56,4 @@
 
 ## Suspended customers (Dec 11)
 - [x] Suspended customers can view banking details and support replies, but cannot start transactions or receive money (checked with a rolled-back simulation)
+- [x] International wire transfer for customers; recipient bank address always required

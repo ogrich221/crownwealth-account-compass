@@ -56,3 +56,21 @@ describe("profile picture files", () => {
     expect(avatarFileError({ type: "image/jpeg", size: AVATAR_MAX_BYTES + 1 })).not.toBeNull();
   });
 });
+
+describe("international wire transfer", () => {
+  const wire = {
+    recipient_name: "Ada Lovelace", bank_name: "Barclays", bank_address: "1 Churchill Place, London E14 5HP",
+    swift: "barc gb22", account: "GB33 BUKB 2020 1555 5555 55", country: "United Kingdom",
+  };
+
+  it("always requires the recipient bank address", async () => {
+    const { wireSchema } = await import("@/lib/wire");
+    expect(wireSchema.safeParse(wire).success).toBe(true);
+    expect(wireSchema.safeParse({ ...wire, bank_address: "" }).success).toBe(false);
+    expect(wireSchema.safeParse({ ...wire, bank_address: "   " }).success).toBe(false);
+  });
+
+  it("holds a wire under review from the available balance", () => {
+    expect(availableCents(10_000, [{ kind: "wire_out", status: "pending", amount_cents: 4000 }])).toBe(6000);
+  });
+});

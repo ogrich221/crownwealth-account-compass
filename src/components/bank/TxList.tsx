@@ -10,6 +10,7 @@ const KIND_LABEL: Record<string, string> = {
   withdrawal: "Withdrawal",
   transfer_out: "Transfer sent",
   transfer_in: "Transfer received",
+  wire_out: "International wire",
 };
 
 export function kindLabel(kind: string): string {

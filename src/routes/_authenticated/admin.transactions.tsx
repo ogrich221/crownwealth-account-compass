@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { StatusBadge } from "@/components/bank/StatusBadge";
 import { kindLabel } from "@/components/bank/TxList";
+import { wireDetailsOf } from "@/lib/wire";
 import { RouteError, RouteNotFound, RoutePending } from "@/components/site/RouteStates";
 import { supabase } from "@/integrations/supabase/client";
 import type { Tables } from "@/integrations/supabase/types";
@@ -139,6 +140,7 @@ function AdminTransactionsPage() {
             <SelectItem value="withdrawal">Withdrawals</SelectItem>
             <SelectItem value="transfer_out">Transfers sent</SelectItem>
             <SelectItem value="transfer_in">Transfers received</SelectItem>
+            <SelectItem value="wire_out">International wires</SelectItem>
           </SelectContent>
         </Select>
       </div>
@@ -148,6 +150,7 @@ function AdminTransactionsPage() {
         <ul className="mt-4 divide-y divide-border">
           {shown.map((t) => {
             const open = t.status === "pending" || t.status === "flagged";
+            const wire = wireDetailsOf(t.wire_details);
             return (
               <li key={t.id} className="py-4">
                 <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
@@ -161,6 +164,11 @@ function AdminTransactionsPage() {
                     <p className="mt-1 text-xs text-muted-foreground">
                       {t.description || "No description"}{t.counterparty ? ` · to/from ${t.counterparty}` : ""}{t.admin_note ? ` · note: ${t.admin_note}` : ""}
                     </p>
+                    {wire ? (
+                      <p className="mt-1 break-words text-xs text-muted-foreground">
+                        Wire to {wire.recipient_name} · {wire.account} · {wire.bank_name} ({wire.swift}) · Bank address: {wire.bank_address} · {wire.country}
+                      </p>
+                    ) : null}
                   </div>
                   <div className="flex flex-col items-end gap-1.5">
                     <p className="text-base font-extrabold">{formatMoney(t.amount_cents)}</p>

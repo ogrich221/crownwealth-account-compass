@@ -23,12 +23,12 @@ interface TxLike {
   amount_cents: number;
 }
 
-/** Balance minus money already promised to withdrawals or transfers that are still under review. */
+/** Balance minus money already promised to withdrawals, transfers or wires that are still under review. */
 export function availableCents(balanceCents: number, txs: TxLike[]): number {
   const held = txs
     .filter(
       (t) =>
-        (t.kind === "withdrawal" || t.kind === "transfer_out") &&
+        (t.kind === "withdrawal" || t.kind === "transfer_out" || t.kind === "wire_out") &&
         (t.status === "pending" || t.status === "flagged"),
     )
     .reduce((sum, t) => sum + t.amount_cents, 0);

@@ -68,5 +68,6 @@ Common findings:
 - Server-side admin balance adjustments (`adjustAccountBalance`) refuse any account owned by the caller or by an administrator. Why: nobody may credit their own money.
 - A customer reads their own accounts, transactions, savings goals and card requests only while `can_view_banking()` holds (active or suspended) and their own support requests always; new customer-owned tables must add the same check to their read policy. Why: a rejected customer sees no records, a suspended one is view-only.
 - A suspended customer's balance can never increase: the `guard_suspended_account_credit` trigger on `accounts` refuses it on every path, and `request_transaction` refuses non-active customers. Why: owner wants suspended customers blocked from sending and receiving money.
-- Profile pictures live in the private `avatars` bucket under `<user id>/…`, referenced by `profiles.avatar_path` and shown through signed links from `src/lib/avatar.ts`; never make the bucket public. Why: customer photos are personal data.
-- The customer balance renders through `balanceText()` and starts hidden on every visit; the reveal choice is never stored. Why: owner wants the balance masked until the eye is clicked.
+- Profile pictures: private `avatars` bucket under `<user id>/`, path in `profiles.avatar_path`, shown via signed links (`src/lib/avatar.ts`). Why: photos are personal data.
+- Customer balance renders through `balanceText()`, hidden on every visit; never store the reveal. Why: owner rule.
+- Wires are `wire_out` rows made only by `request_wire_transfer`, always pending; bank address enforced in `wireSchema`, the function and a constraint; money leaves only on admin approval. Why: owner rule.

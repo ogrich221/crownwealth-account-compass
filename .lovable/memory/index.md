@@ -1,1 +1,0 @@
-- [Customer dashboard rules](rules/customer-dashboard.md) — balance masked until the eye is clicked, no investment options, editable profile picture

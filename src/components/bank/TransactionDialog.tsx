@@ -6,13 +6,15 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { WireTransferForm } from "./WireTransferForm";
 import { supabase } from "@/integrations/supabase/client";
 import { errorText } from "@/lib/bank";
 import { formatMoney, isValidPin, parseAmountToCents, REVIEW_THRESHOLD_CENTS } from "@/lib/money";
 
-export type TxKind = "deposit" | "withdrawal" | "transfer";
+export type TxKind = "deposit" | "withdrawal" | "transfer" | "wire";
+type LocalKind = Exclude<TxKind, "wire">;
 
-const COPY: Record<TxKind, { title: string; description: string; action: string }> = {
+const COPY: Record<LocalKind, { title: string; description: string; action: string }> = {
   deposit: {
     title: "Deposit",
     description: "Deposit requests are reviewed by our team before they are added to your balance.",
@@ -32,7 +34,7 @@ const COPY: Record<TxKind, { title: string; description: string; action: string 
 
 const resultSchema = z.object({ ok: z.boolean(), error: z.string().optional(), status: z.string().optional() });
 
-function TransactionForm({ kind, onDone }: { kind: TxKind; onDone: () => void }) {
+function TransactionForm({ kind, onDone }: { kind: LocalKind; onDone: () => void }) {
   const queryClient = useQueryClient();
   const [amount, setAmount] = useState("");
   const [counterparty, setCounterparty] = useState("");
@@ -108,8 +110,18 @@ function TransactionForm({ kind, onDone }: { kind: TxKind; onDone: () => void })
 export function TransactionDialog({ kind, onClose }: { kind: TxKind | null; onClose: () => void }) {
   return (
     <Dialog open={kind !== null} onOpenChange={(v) => !v && onClose()}>
-      <DialogContent className="rounded-3xl sm:max-w-md">
-        {kind ? (
+      <DialogContent className={kind === "wire" ? "max-h-[90vh] overflow-y-auto rounded-3xl sm:max-w-xl" : "rounded-3xl sm:max-w-md"}>
+        {kind === "wire" ? (
+          <>
+            <DialogHeader>
+              <DialogTitle>International wire transfer</DialogTitle>
+              <DialogDescription>
+                Send to a bank account abroad. Every wire is reviewed by our team, and the amount is held from your available balance meanwhile.
+              </DialogDescription>
+            </DialogHeader>
+            <WireTransferForm onDone={onClose} />
+          </>
+        ) : kind ? (
           <>
             <DialogHeader>
               <DialogTitle>{COPY[kind].title}</DialogTitle>
