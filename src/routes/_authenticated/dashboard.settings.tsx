@@ -4,6 +4,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { showError } from "@/lib/notify";
 import { z } from "zod";
+import { Moon, Sun } from "lucide-react";
+import { usePrefs } from "@/hooks/use-prefs";
 import { ProfilePictureEditor } from "@/components/bank/ProfilePicture";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -14,12 +16,22 @@ import { isValidPin } from "@/lib/money";
 
 export const Route = createFileRoute("/_authenticated/dashboard/settings")({
   staticData: { sitemap: false },
+  head: () => ({ meta: [
+    { title: "Profile settings — Crownwealth Bank" },
+    { name: "description", content: "Manage your Crownwealth Bank profile, appearance and security settings." },
+    { property: "og:title", content: "Profile settings — Crownwealth Bank" },
+    { property: "og:description", content: "Manage your profile, appearance and security settings." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+    { name: "robots", content: "noindex" },
+  ] }),
   component: SettingsPage,
 });
 
 const okSchema = z.object({ ok: z.boolean(), error: z.string().optional() });
 
 function SettingsPage() {
+  const { theme, setTheme, t } = usePrefs();
   const { data: profile } = useSuspenseQuery(profileQuery);
   const queryClient = useQueryClient();
   const [form, setForm] = useState({ full_name: profile?.full_name ?? "", phone: profile?.phone ?? "", country: profile?.country ?? "", address: profile?.address ?? "" });
@@ -75,6 +87,21 @@ function SettingsPage() {
           ))}
           <Button type="submit" disabled={saveProfile.isPending} className="h-10 rounded-full bg-brand sm:col-span-2 sm:w-fit sm:px-7">Save profile</Button>
         </form>
+      </section>
+
+      <section className={card} aria-labelledby="appearance-heading">
+        <h2 id="appearance-heading" className="text-xl font-extrabold">{t("Appearance")}</h2>
+        <p className="mt-1 text-sm text-muted-foreground">{t("Choose light or dark mode. Your choice applies across the site.")}</p>
+        <div className="mt-5 grid grid-cols-2 gap-3" role="group" aria-label={t("Color mode")}>
+          <Button type="button" variant={theme === "light" ? "default" : "outline"}
+            aria-pressed={theme === "light"} onClick={() => setTheme("light")} className="h-12 rounded-2xl">
+            <Sun aria-hidden="true" /> {t("Light mode")}
+          </Button>
+          <Button type="button" variant={theme === "dark" ? "default" : "outline"}
+            aria-pressed={theme === "dark"} onClick={() => setTheme("dark")} className="h-12 rounded-2xl">
+            <Moon aria-hidden="true" /> {t("Dark mode")}
+          </Button>
+        </div>
       </section>
 
       <section className={card}>
