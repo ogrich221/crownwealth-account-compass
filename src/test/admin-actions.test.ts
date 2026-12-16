@@ -34,13 +34,14 @@ function makeMockDb(initial?: Partial<MockState>) {
     insertedAccounts: [],
   };
 
+  const createUser = vi.fn(async () => ({ data: { user: { id: "new-user-1" } }, error: null }));
+  const inviteUserByEmail = vi.fn(async () => ({ data: { user: { id: "new-user-1" } }, error: null }));
+
   const db = {
     auth: {
       admin: {
-        createUser: vi.fn(async () => ({
-          data: { user: { id: "new-user-1" } },
-          error: null,
-        })),
+        createUser,
+        inviteUserByEmail,
         deleteUser: vi.fn(async (id: string) => {
           state.deletedUsers.push(id);
           return { data: {}, error: null };
@@ -148,7 +149,7 @@ function makeMockDb(initial?: Partial<MockState>) {
     Object.create(null),
     db,
   );
-  return { db: typedDb, state };
+  return { db: typedDb, state, createUser, inviteUserByEmail };
 }
 
 describe("admin actions", () => {
@@ -160,21 +161,27 @@ describe("admin actions", () => {
   });
 
   it("creates a new customer user in pending approval status without an active account", async () => {
-    const { db, state } = makeMockDb();
+    const { db, state, createUser, inviteUserByEmail } = makeMockDb();
     const res = await createCustomerUser(
       "admin-1",
       {
         full_name: "Ada Lovelace",
         email: "ada@example.com",
-        password: "Password123!",
         phone: "+1 555 0100",
         country: "United Kingdom",
         address: "10 Downing St",
         status: "pending",
       },
+      "https://bank.example/reset-password",
       db,
     );
 
+    // The administrator never sets a password: the customer is invited by email instead.
+    expect(createUser).not.toHaveBeenCalled();
+    expect(inviteUserByEmail).toHaveBeenCalledWith(
+      "ada@example.com",
+      expect.objectContaining({ redirectTo: "https://bank.example/reset-password" }),
+    );
     expect(res.id).toBe("new-user-1");
     expect(res.status).toBe("pending");
     expect(state.upsertedProfiles).toHaveLength(1);

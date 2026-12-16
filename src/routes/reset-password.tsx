@@ -53,7 +53,7 @@ function ResetPasswordPage() {
   }
 
   return (
-    <AuthShell title="Choose a new password" subtitle="Open this page from the link in your reset email.">
+    <AuthShell title="Choose a new password" subtitle="Open this page from the link in your email.">
       <form onSubmit={submit} className="space-y-4">
         <div className="space-y-1.5">
           <Label htmlFor="new-password">New password</Label>

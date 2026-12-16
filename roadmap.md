@@ -60,3 +60,6 @@
 ## Suspended customers (Dec 11)
 - [x] Suspended customers can view banking details and support replies, but cannot start transactions or receive money (checked with a rolled-back simulation)
 - [x] International wire transfer for customers; recipient bank address always required
+
+## Security fixes (Dec 16)
+- [x] Administrator-created customers are invited by email and choose their own password, so the administrator cannot control an account they approve, credit or activate (covered by a test; no live invitation sent)

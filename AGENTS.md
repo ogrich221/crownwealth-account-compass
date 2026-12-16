@@ -65,9 +65,10 @@ Common findings:
 - `/admin-signup` creates only a sign-in and explains email verification; never expose the selected owner's email or grant roles from that page. Why: registration is not administrator authorization.
 - Shared `Input` renders the show/hide eye for `type="password"`; recovery links use `/auth?mode=forgot`. Why: every password field and sign-up flow gets consistent controls.
 - Every route sets `staticData.sitemap` (`true`, `false`, or `"exclude-subtree"` on a private parent); `/sitemap.xml` is derived from the router by `src/lib/sitemap.ts` plus published articles. Why: the sitemap follows the pages without a hand-kept URL list.
+- Admins invite customers by email and never set their password. Why: no control over accounts they approve.
 - Server-side admin balance adjustments (`adjustAccountBalance`) refuse any account owned by the caller or by an administrator. Why: nobody may credit their own money.
 - Customer banking and support reads require ownership and `can_view_banking()` (active or suspended); new customer tables use the same check. Why: withdrawn applicants lose access, suspended customers retain it.
-- `admin_review_transaction` checks the locked recipient owner before approval and refuses the caller's own account. Why: reviewers cannot award themselves money.
+- `admin_review_transaction` refuses approvals paying the caller's own account. Why: no self-awarded money.
 - A suspended customer's balance can never increase: the `guard_suspended_account_credit` trigger on `accounts` refuses it on every path, and `request_transaction` refuses non-active customers. Why: owner wants suspended customers blocked from sending and receiving money.
 - Profile pictures: private `avatars` bucket under `<user id>/`, path in `profiles.avatar_path`, shown via signed links (`src/lib/avatar.ts`). Why: photos are personal data.
 - Customer balance renders through `balanceText()`, hidden on every visit; never store the reveal. Why: owner rule.

@@ -3,7 +3,6 @@ import { z } from "zod";
 export const createUserSchema = z.object({
   full_name: z.string().trim().min(2, "Enter the customer's full name").max(120),
   email: z.string().trim().email("Enter a valid email address"),
-  password: z.string().min(8, "Password must be at least 8 characters").max(128),
   phone: z.string().trim().max(40).optional().default(""),
   country: z.string().trim().max(80).optional().default(""),
   address: z.string().trim().max(200).optional().default(""),

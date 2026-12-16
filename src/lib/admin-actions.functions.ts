@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import { getRequest } from "@tanstack/react-start/server";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import {
   adjustBalanceSchema,
@@ -12,7 +13,9 @@ export const adminCreateUser = createServerFn({ method: "POST" })
   .inputValidator((data) => createUserSchema.parse(data))
   .handler(async ({ context, data }) => {
     const { createCustomerUser } = await import("./admin-actions.server");
-    return createCustomerUser(context.userId, data);
+    const request = getRequest();
+    const origin = request.headers.get("origin") ?? new URL(request.url).origin;
+    return createCustomerUser(context.userId, data, `${origin}/reset-password`);
   });
 
 export const adminDeleteUser = createServerFn({ method: "POST" })

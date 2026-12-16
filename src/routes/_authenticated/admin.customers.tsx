@@ -76,7 +76,6 @@ function CreateUserForm({ onDone }: { onDone: () => void }) {
   const [form, setForm] = useState({
     full_name: "",
     email: "",
-    password: "",
     phone: "",
     country: "",
     address: "",
@@ -90,7 +89,7 @@ function CreateUserForm({ onDone }: { onDone: () => void }) {
       return adminCreateUser({ data: parsed.data });
     },
     onSuccess: async () => {
-      toast.success("User created and placed in pending approval.");
+      toast.success("Invitation sent. The user is pending approval.");
       await queryClient.invalidateQueries({ queryKey: ["admin"] });
       onDone();
     },
@@ -107,10 +106,6 @@ function CreateUserForm({ onDone }: { onDone: () => void }) {
         <Label htmlFor="create-email">Email address</Label>
         <Input id="create-email" type="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
       </div>
-      <div className="space-y-1.5">
-        <Label htmlFor="create-password">Temporary password</Label>
-        <Input id="create-password" type="password" required minLength={8} value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} />
-      </div>
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="space-y-1.5">
           <Label htmlFor="create-phone">Phone</Label>
@@ -126,10 +121,10 @@ function CreateUserForm({ onDone }: { onDone: () => void }) {
         <Input id="create-address" value={form.address} onChange={(e) => setForm({ ...form, address: e.target.value })} />
       </div>
       <p className="rounded-2xl bg-secondary px-3 py-2 text-xs text-muted-foreground">
-        New users start as <strong className="text-foreground">Pending approval</strong> and must be approved before accessing their dashboard.
+        The user receives an email invitation and chooses their own password; you never set or see it. New users start as <strong className="text-foreground">Pending approval</strong> and must be approved before accessing their dashboard.
       </p>
       <Button type="submit" disabled={create.isPending} className="h-10 w-full rounded-full bg-brand">
-        {create.isPending ? "Creating…" : "Create user"}
+        {create.isPending ? "Sending…" : "Send invitation"}
       </Button>
     </form>
   );

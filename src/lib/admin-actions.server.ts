@@ -24,18 +24,22 @@ export async function assertAdmin(userId: string, db: AdminDb = supabaseAdmin): 
   if (!(await holdsAdminRole(userId, db))) throw new Error("Administrators only");
 }
 
+/**
+ * Invites a customer by email. The administrator never chooses or sees a password:
+ * only the person who receives the invitation can set one, so an administrator cannot
+ * hold the sign-in of a customer they later approve or credit.
+ */
 export async function createCustomerUser(
   adminId: string,
   input: CreateUserInput,
+  redirectTo: string,
   db: AdminDb = supabaseAdmin,
 ) {
   await assertAdmin(adminId, db);
 
-  const { data: created, error: createError } = await db.auth.admin.createUser({
-    email: input.email,
-    password: input.password,
-    email_confirm: true,
-    user_metadata: {
+  const { data: created, error: createError } = await db.auth.admin.inviteUserByEmail(input.email, {
+    redirectTo,
+    data: {
       full_name: input.full_name,
       phone: input.phone || null,
       country: input.country || null,
