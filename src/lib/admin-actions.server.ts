@@ -73,6 +73,18 @@ export async function createCustomerUser(
   return { id: userId, email: input.email, status: "pending" as const };
 }
 
+/** Deletes every profile picture stored under the customer's folder. */
+async function removeStoredAvatars(userId: string, db: AdminDb): Promise<void> {
+  const bucket = db.storage.from("avatars");
+  for (;;) {
+    const { data: files, error: listError } = await bucket.list(userId, { limit: 100 });
+    if (listError) throw listError;
+    if (files.length === 0) return;
+    const { error: removeError } = await bucket.remove(files.map((file) => `${userId}/${file.name}`));
+    if (removeError) throw removeError;
+  }
+}
+
 export async function deleteCustomerUser(
   adminId: string,
   userId: string,
@@ -94,6 +106,9 @@ export async function deleteCustomerUser(
   if (roleRow) {
     throw new Error("Administrator accounts cannot be deleted here");
   }
+
+  // Remove the customer's stored photos first, so no link to them keeps working afterwards.
+  await removeStoredAvatars(userId, db);
 
   const { error: deleteError } = await db.auth.admin.deleteUser(userId);
   if (deleteError) throw deleteError;

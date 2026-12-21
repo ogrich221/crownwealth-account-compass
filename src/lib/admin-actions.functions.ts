@@ -7,15 +7,16 @@ import {
   deleteUserSchema,
   updateTransactionSchema,
 } from "./admin-actions";
+import { invitationRedirect } from "./site-origin";
 
 export const adminCreateUser = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((data) => createUserSchema.parse(data))
   .handler(async ({ context, data }) => {
     const { createCustomerUser } = await import("./admin-actions.server");
-    const request = getRequest();
-    const origin = request.headers.get("origin") ?? new URL(request.url).origin;
-    return createCustomerUser(context.userId, data, `${origin}/reset-password`);
+    // The link in the invitation only ever points at one of the app's own addresses,
+    // whatever the request claims about where it came from.
+    return createCustomerUser(context.userId, data, invitationRedirect(getRequest().headers.get("origin")));
   });
 
 export const adminDeleteUser = createServerFn({ method: "POST" })

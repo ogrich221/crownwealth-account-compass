@@ -6,6 +6,7 @@ import {
   deleteCustomerUser,
   updateTransactionDetails,
 } from "@/lib/admin-actions.server";
+import { invitationRedirect } from "@/lib/site-origin";
 
 interface MockState {
   adminIds: Set<string>;
@@ -14,6 +15,8 @@ interface MockState {
   insertedTransactions: Record<string, unknown>[];
   auditLogs: Record<string, unknown>[];
   deletedUsers: string[];
+  storedAvatars: string[];
+  events: string[];
   upsertedProfiles: Record<string, unknown>[];
   insertedAccounts: Record<string, unknown>[];
 }
@@ -30,6 +33,8 @@ function makeMockDb(initial?: Partial<MockState>) {
     insertedTransactions: [],
     auditLogs: [],
     deletedUsers: [],
+    storedAvatars: initial?.storedAvatars ?? [],
+    events: [],
     upsertedProfiles: [],
     insertedAccounts: [],
   };
@@ -43,10 +48,26 @@ function makeMockDb(initial?: Partial<MockState>) {
         createUser,
         inviteUserByEmail,
         deleteUser: vi.fn(async (id: string) => {
+          state.events.push("delete-user");
           state.deletedUsers.push(id);
           return { data: {}, error: null };
         }),
       },
+    },
+    storage: {
+      from: () => ({
+        list: async (folder: string) => ({
+          data: state.storedAvatars
+            .filter((path) => path.startsWith(`${folder}/`))
+            .map((path) => ({ name: path.slice(folder.length + 1) })),
+          error: null,
+        }),
+        remove: async (paths: string[]) => {
+          state.events.push("remove-avatars");
+          state.storedAvatars = state.storedAvatars.filter((path) => !paths.includes(path));
+          return { data: [], error: null };
+        },
+      }),
     },
     from: (table: string) => {
       if (table === "user_roles") {
@@ -203,6 +224,26 @@ describe("admin actions", () => {
     const res = await deleteCustomerUser("admin-1", "user-1", db);
     expect(res.id).toBe("user-1");
     expect(state.deletedUsers).toEqual(["user-1"]);
+  });
+
+  it("removes a deleted customer's stored photos before the account goes", async () => {
+    const { db, state } = makeMockDb({ storedAvatars: ["user-1/a.png", "user-1/b.jpg", "user-2/c.png"] });
+
+    await deleteCustomerUser("admin-1", "user-1", db);
+
+    expect(state.storedAvatars).toEqual(["user-2/c.png"]);
+    expect(state.events).toEqual(["remove-avatars", "delete-user"]);
+  });
+
+  it("only ever points invitation links at the bank's own addresses", () => {
+    expect(invitationRedirect("https://evil.example")).toBe("https://crownwealth.click/reset-password");
+    expect(invitationRedirect(null)).toBe("https://crownwealth.click/reset-password");
+    expect(invitationRedirect("https://crownwealth.click.evil.example")).toBe(
+      "https://crownwealth.click/reset-password",
+    );
+    expect(invitationRedirect("https://www.crownwealth.click")).toBe(
+      "https://www.crownwealth.click/reset-password",
+    );
   });
 
   it("credits and debits accounts and enforces sufficient balance", async () => {
